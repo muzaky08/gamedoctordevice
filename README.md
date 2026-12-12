@@ -10,4 +10,5 @@ Game simulator 3D edukasi sistem pakar berbasis web berlatar **Lab Komputer Univ
 - **Inspeksi Visual 3D & Skenario Kasus Acak:** Lampu LED, kabel terpasang/terlepas, sensor optik, kondisi alas mouse, dan layar monitor PC menampilkan kondisi kerusakan sebenarnya; pemain dapat memutar sudut kamera (*Depan*, *Kabel/Belakang*, *Layar/Detail*) dan jawaban divalidasi terhadap bukti nyata.
 - **Aksi Perbaikan Nyata + Laporan Akhir:** Setelah diagnosis, pemain menerapkan perbaikan langsung di 3D. Skor total maksimal **150 Poin (15 Bintang)** membuka animasi perayaan confetti dan **Sertifikat Praktikum Digital (unduh PNG)**.
 - **5 Avatar 3D & Warna Kostum:** Teknisi Neo, Dokter Maya, Raka Arcade, Prof. Byte, dan Robo-Doc AI.
-- **Lompat Multi-Tap (3x) & Pijakan 3D** serta **Musik Latar Game & Efek Suara** responsif untuk Laptop dan Mobile.
+- **Lompat Multi-Tap (3x) & Duduk di Kursi Lab:** Karakter bisa duduk bebas di kursi (`C` / tombol `🪑`) maupun duduk otomatis menghadap monitor saat menganalisis perangkat (`E`), dengan sudut kamera *over-the-shoulder* dan *Zoom Layar*.
+- **Musik Latar Game & Efek Suara (Web Audio API)** serta menu yang konsisten dan dapat diatur antara mode **Otomatis / Laptop / Mobile**.
