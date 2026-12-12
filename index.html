@@ -325,7 +325,7 @@ function showGoalPopup(){
 function toggleBgm(){S.bgm=S.bgm?0:1;save();if(S.bgm)startBgm();else stopBgm();tone(S.bgm?740:320,.08);const b=$('#bgm-btn');if(b){b.classList.toggle('off',!S.bgm);b.title=S.bgm?'Musik: Aktif':'Musik: Mati'}const sb=$('#set-bgm');if(sb)sb.textContent=S.bgm?'Aktif':'Mati'}
 function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#snd-btn');if(b){b.classList.toggle('off',!S.snd);b.textContent=S.snd?'🔊':'🔇';b.title=S.snd?'Suara: Aktif':'Suara: Mati'}const ss=$('#set-snd');if(ss)ss.textContent=S.snd?'Aktif':'Mati'}
 function modal(t,h){const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="p w"><div class="top"><h2>${t}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>${h}</div>`;ui.appendChild(d);tone(600,.05)}
-const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Duduk & Analisis di Kursi:</b> Dekati meja bilik mana saja lalu tekan <b>C</b> / tombol <b>🪑</b> untuk duduk di hadapan monitor, atau tekan <b>E</b> di meja misi untuk langsung duduk & mulai menganalisis!<br><b>Lompat & Naik Objek:</b> Ketuk <b>Spasi</b> / tombol <b>⬆ LOMPAT</b> hingga 3x untuk naik ke atas meja bilik lab atau lemari.<br><b>Amati Bukti 3D:</b> Gunakan tombol sudut kamera (<b>Duduk & Monitor</b>, <b>Kabel/Belakang</b>, <b>Zoom Layar</b>) atau seret layar, lalu jawab pertanyaan sesuai kondisi nyata perangkat!<br><b>Perbaikan & Skor:</b> Selesaikan inferensi <i>Forward Chaining</i>, jawab Uji Pemahaman, lalu klik tombol perbaikan nyata. Raih <b>150 poin (15⭐)</b> untuk memperoleh Sertifikat Praktikum Digital!</p>`);
+const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Duduk & Analisis di Kursi:</b> Dekati meja bilik mana saja lalu tekan <b>C</b> / tombol <b>🪑</b> untuk duduk di hadapan monitor, atau tekan <b>E</b> di meja misi untuk langsung duduk & mulai menganalisis!<br><b>Putar & Zoom Kamera Bebas:</b> Saat duduk atau inspeksi, <b>seret layar/mouse</b> untuk memutar 360° melihat perangkat, gunakan <b>scroll mouse / cubit layar / tombol 🔍+ 🔍−</b> untuk memperbesar/memperkecil tampilan!<br><b>Lompat & Naik Objek:</b> Ketuk <b>Spasi</b> / tombol <b>⬆ LOMPAT</b> hingga 3x untuk naik ke atas meja bilik lab atau lemari.<br><b>Perbaikan & Skor:</b> Selesaikan inferensi <i>Forward Chaining</i>, jawab Uji Pemahaman, lalu klik tombol perbaikan nyata. Raih <b>150 poin (15⭐)</b> untuk memperoleh Sertifikat Praktikum Digital!</p>`);
 const kb=()=>modal('Basis Pengetahuan',M.map((m,i)=>`<div class="sec"><h3>Meja ${m.deskNo} · Misi ${i+1}: ${m.n}</h3>${m.r.map(r=>`<div class="ru" style="font-size:12px"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div>`).join(''));
 const sets=()=>modal('Pengaturan',`<div class="sec top"><span>Pemeran Aktif</span><button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} ${AV[S.av].n}</button></div><div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec top"><span>Mode Tampilan Kontrol</span><button id="set-ui" class="b2" onclick="setUiPref(uiPref==='auto'?'laptop':uiPref==='laptop'?'mobile':'auto')">${uiPref==='auto'?'Otomatis':uiPref==='laptop'?'Laptop':'Mobile'}</button></div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`);
 
@@ -361,7 +361,7 @@ function pickScenario(i){
 }
 
 function play(i){
- cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';sitIdx=-1;sc={f:10,r:0,c:0};A=null;
+ cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';sitIdx=-1;playZoom=1;camDist=2.45;sc={f:10,r:0,c:0};A=null;
  curCase=pickScenario(i);
  updateAllStations();
  P.position.set(0,0,4.5);py=0;vy=0;onG=true;jumps=0;yaw=0;pitch=.35;
@@ -388,7 +388,7 @@ function sitToggle(){
  if(sitIdx>=0){standUp();tone(440,.06);return}
  const n=near();
  if(n>=0){
-  sitIdx=n;py=0;vy=0;onG=true;jumps=0;yaw=0;pitch=.18;
+  sitIdx=n;py=0;vy=0;onG=true;jumps=0;camView=0;yaw=.68;pitch=.28;camDist=2.45;
   tone(620,.08,'triangle');updateSitBtn();
  }else{tone(240,.08)}
 }
@@ -396,27 +396,37 @@ function prClick(){if(near()===cur)act();else sitToggle()}
 function act(){
  if(st!=='play'||document.querySelector('.mo'))return;
  if(near()===cur){
-  sitIdx=cur;py=0;vy=0;onG=true;jumps=0;yaw=0;pitch=0;
-  tone(700,.1,'triangle');qi=0;camView=0;warnTxt='';
+  sitIdx=cur;py=0;vy=0;onG=true;jumps=0;
+  tone(700,.1,'triangle');qi=0;setCamView(0,1);warnTxt='';
   ask();
  }
 }
 
-function setCamView(v){camView=v;yaw=0;pitch=0;tone(620,.05);ask()}
+function setCamView(v,silent=0){
+ camView=v;
+ if(v===0){yaw=.68;pitch=.28;camDist=2.45}
+ else if(v===1){yaw=1.95;pitch=.24;camDist=2.2}
+ else{yaw=0;pitch=.06;camDist=.75}
+ if(!silent){tone(620,.05);ask()}
+}
+function zoomBy(d){
+ if(st==='play'&&sitIdx<0)playZoom=Math.max(.55,Math.min(1.6,playZoom+d*.35));
+ else camDist=Math.max(.65,Math.min(5.2,camDist+d));
+}
 function ask(){
  st='consult';const m=M[cur],q=m.q[qi];
- const views=['🪑 Duduk & Monitor','🔌 Kabel/Belakang','🔍 Zoom Layar'];
+ const views=['🪑 Duduk & Monitor','🔌 Kabel/Belakang','🔍 Fokus Layar'];
  show(`<div class="consult-wrap">
   <div class="consult-top">
    <button class="b2 back" onclick="cback()" title="Kembali">←</button>
-   <div class="cam-pills">${views.map((v,idx)=>`<button class="cam-pill ${camView===idx?'cur':''}" onclick="setCamView(${idx})">${v}</button>`).join('')}</div>
+   <div class="cam-pills">${views.map((v,idx)=>`<button class="cam-pill ${camView===idx?'cur':''}" onclick="setCamView(${idx})">${v}</button>`).join('')}<button class="cam-pill" onclick="zoomBy(-.35);tone(700,.04)" title="Perbesar">🔍+</button><button class="cam-pill" onclick="zoomBy(.35);tone(500,.04)" title="Perkecil">🔍−</button></div>
    <span class="chip" style="background:#071326dd;border:1px solid #16BFFF66">Meja ${m.deskNo} · ${qi+1}/${m.q.length}</span>
   </div>
   <div class="p consult-dock">
    <div class="bar" style="margin-bottom:8px"><i style="width:${qi/m.q.length*100}%"></i></div>
    <div class="row" style="align-items:center;text-align:left;gap:8px">
     <div class="robot">🤖</div>
-    <div class="bub">Kamu sedang duduk di depan Meja ${m.deskNo}. Amati layar monitor, LED &amp; kabel (atau klik <b>Zoom Layar</b>), lalu jawab sesuai fakta!</div>
+    <div class="bub">Seret layar untuk putar 360° dan scroll / cubit / tombol <b>🔍+ 🔍−</b> untuk zoom detail Meja ${m.deskNo}, lalu jawab!</div>
    </div>
    <div class="qn">${m.ic} ${q[2]}</div>
    <div class="row"><button class="yes" onclick="ans(1)">✓ Ya</button><button class="no" onclick="ans(0)">✕ Tidak</button></div>
@@ -791,8 +801,8 @@ function buildPlayer(){
 buildPlayer();
 P.position.set(0,0,4.5);
 
-/* kontrol, lompat multi-tap, pijakan 3D, & kamera close-up */
-let yaw=0,pitch=.35,K={},J={x:0,y:0},wt=0,tick=0,py=0,vy=0,onG=true,jumps=0;
+/* kontrol, lompat multi-tap, pijakan 3D, orbit 360 & zoom */
+let yaw=0,pitch=.35,camDist=2.45,playZoom=1,K={},J={x:0,y:0},wt=0,tick=0,py=0,vy=0,onG=true,jumps=0;
 const MAX_JUMPS=3;
 function jump(){
  if(st!=='play'||document.querySelector('.mo'))return;
@@ -806,14 +816,39 @@ addEventListener('keydown',e=>{
  if(e.code==='Space'&&st==='play'&&!document.querySelector('.mo')){e.preventDefault();if(!e.repeat)jump()}
  if(e.code==='KeyC'&&!e.repeat)sitToggle();
  if(e.code==='KeyE'&&!e.repeat)act();
+ if((e.key==='='||e.key==='+')&&(st==='play'||st==='consult'||st==='result'))zoomBy(-.3);
+ if((e.key==='-'||e.key==='_')&&(st==='play'||st==='consult'||st==='result'))zoomBy(.3);
  if(e.code==='Tab'){e.preventDefault();inv()}
  if(e.code==='Escape')pause();
 });
 addEventListener('keyup',e=>K[e.code]=0);
-let dr=null;rd.domElement.addEventListener('pointerdown',e=>{unlockAudio();dr={x:e.clientX,y:e.clientY,id:e.pointerId}});
-addEventListener('pointermove',e=>{if(dr&&e.pointerId===dr.id&&(st==='play'||st==='consult')){yaw-=(e.clientX-dr.x)*.006;pitch=Math.max(.08,Math.min(1,pitch+(e.clientY-dr.y)*.004));dr.x=e.clientX;dr.y=e.clientY}});
-addEventListener('pointerup',e=>{if(dr&&e.pointerId===dr.id)dr=null});
-addEventListener('pointercancel',()=>{dr=null});
+let dr=null,pts=new Map(),pinchD=0;
+function pDist(){const a=[...pts.values()];return a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}
+rd.domElement.addEventListener('pointerdown',e=>{
+ unlockAudio();
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===1){dr={x:e.clientX,y:e.clientY,id:e.pointerId};pinchD=0}
+ else if(pts.size===2){dr=null;pinchD=pDist()}
+});
+addEventListener('pointermove',e=>{
+ if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2&&(st==='play'||st==='consult'||st==='result')){
+  const d=pDist();
+  if(pinchD&&d)zoomBy((pinchD-d)*.012);
+  pinchD=d;return;
+ }
+ if(dr&&e.pointerId===dr.id&&(st==='play'||st==='consult'||st==='result')){
+  const minP=(st==='consult'||sitIdx>=0)?-.12:.08,maxP=(st==='consult'||sitIdx>=0)?1.18:1;
+  yaw-=(e.clientX-dr.x)*.0075;
+  pitch=Math.max(minP,Math.min(maxP,pitch+(e.clientY-dr.y)*.005));
+  dr.x=e.clientX;dr.y=e.clientY;
+ }
+});
+function endPtr(e){pts.delete(e.pointerId);pinchD=0;if(dr&&e.pointerId===dr.id)dr=null}
+addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
+rd.domElement.addEventListener('wheel',e=>{
+ if(st==='play'||st==='consult'||st==='result'){e.preventDefault();zoomBy(e.deltaY*.0025)}
+},{passive:false});
 function bindJoy(){const j=$('#joy'),k=$('#kn');if(!j)return;J={x:0,y:0};let id=null;
  const mv=e=>{const r=j.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,m=r.width*.36;let dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy);if(l>m){dx*=m/l;dy*=m/l}k.style.transform=`translate(${dx}px,${dy}px)`;J.x=dx/m;J.y=dy/m};
  j.onpointerdown=e=>{e.stopPropagation();unlockAudio();id=e.pointerId;j.setPointerCapture(id);mv(e)};
@@ -837,6 +872,18 @@ function poseSit(idx){
  arms[0].rotation.x=-.72;arms[1].rotation.x=-.72;
  arms[0].rotation.z=0;arms[1].rotation.z=0;
 }
+function orbitStation(idx,yBias=0){
+ const dv=DV[idx];if(!dv)return;
+ const focusScreen=camView===2;
+ const tx=focusScreen?dv.x+(idx===3?0:idx===2?.14:-.32):dv.x;
+ const ty=focusScreen?1.46:1.18;
+ const tz=focusScreen?dv.z-.22:dv.z-.06;
+ const cx=Math.max(-8.4,Math.min(8.4,tx+Math.sin(yaw)*Math.cos(pitch)*camDist));
+ const cy=Math.max(.45,Math.min(4.75,ty+Math.sin(pitch)*camDist));
+ const cz=Math.max(-8.4,Math.min(8.4,tz+Math.cos(yaw)*Math.cos(pitch)*camDist));
+ cam.position.lerp(new THREE.Vector3(cx,cy,cz),.18);
+ cam.lookAt(tx,ty+yBias,tz);
+}
 let last=performance.now();
 function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05);last=t;
  if(st==='play'){
@@ -845,14 +892,12 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
   if(sitIdx>=0&&l>.25)standUp();
   if(sitIdx>=0){
    poseSit(sitIdx);
-   const dv=DV[sitIdx];
    const pr=$('#pr');
    if(pr){
     pr.style.display='block';
-    pr.textContent=sitIdx===cur?(touchMode?'TAP / [ E ] MULAI ANALISIS · [ 🪑 ] BERDIRI':'[ E ] MULAI ANALISIS · [ C / WASD ] BERDIRI'):(touchMode?'Sedang duduk di Meja 0'+(sitIdx+1)+' · Tap 🧍 untuk berdiri':'Sedang duduk di Meja 0'+(sitIdx+1)+' · Tekan C / WASD untuk berdiri');
+    pr.textContent=sitIdx===cur?(touchMode?'TAP / [ E ] MULAI ANALISIS · Seret/Cubit Putar & Zoom':'[ E ] MULAI ANALISIS · Seret/Scroll Putar & Zoom · [ C ] Berdiri'):(touchMode?'Sedang duduk di Meja 0'+(sitIdx+1)+' · Seret/Cubit Putar & Zoom · Tap 🧍 Berdiri':'Sedang duduk di Meja 0'+(sitIdx+1)+' · Seret/Scroll Putar & Zoom · [ C / WASD ] Berdiri');
    }
-   cam.position.lerp(new THREE.Vector3(dv.x+.45+Math.sin(yaw)*.7,1.72+pitch*.5,dv.z+1.82),.14);
-   cam.lookAt(dv.x-.1,1.34,dv.z-.18);
+   orbitStation(sitIdx,0);
   }else{
    if(l>.1){
     if(l>1){ix/=l;iz/=l}
@@ -872,21 +917,13 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
    P.position.y=py;
    const n=near(),pr=$('#pr');
    if(pr){if(n<0)pr.style.display='none';else{pr.style.display='block';pr.textContent=n===cur?(touchMode?'TAP / [ E ] DUDUK & ANALISIS MEJA ':'[ E ] DUDUK & ANALISIS MEJA ')+M[cur].deskNo:(touchMode?'Meja 0'+(n+1)+' · Tap 🪑 untuk duduk':'Meja 0'+(n+1)+' ('+M[n].dev+') · [ C ] Duduk di Kursi')}}
-   const dist=cam.aspect<1?6.8:5.6,camY=Math.min(4.85,1.6+py*.75+Math.sin(pitch)*dist);
+   const dist=(cam.aspect<1?6.8:5.6)*playZoom,camY=Math.min(4.85,1.6+py*.75+Math.sin(pitch)*dist);
    cam.position.set(P.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,camY,P.position.z+Math.cos(yaw)*Math.cos(pitch)*dist);
    cam.lookAt(P.position.x,1.3+py*.75,P.position.z);
   }
  }else if(st==='consult'||st==='result'){
   poseSit(cur);
-  const dv=DV[cur];
-  if(dv){
-   let cx=dv.x+.45,cy=1.70,cz=dv.z+1.82,lx=dv.x-.08,ly=1.32,lz=dv.z-.18;
-   if(camView===1){cx=dv.x+1.48;cy=1.58;cz=dv.z+1.35;lx=dv.x+.1;ly=1.06;lz=dv.z-.1}
-   else if(camView===2){const sx=cur===3?0:cur===2?.14:-.32;cx=dv.x+sx;cy=1.50;cz=dv.z+.65;lx=dv.x+sx;ly=1.46;lz=dv.z-.22}
-   cx+=Math.sin(yaw)*.55;cy=Math.max(1.05,Math.min(3.2,cy+pitch*.4));
-   cam.position.lerp(new THREE.Vector3(cx,cy,cz),.14);
-   cam.lookAt(lx,ly,lz);
-  }
+  orbitStation(cur,st==='consult'&&innerHeight>480?-.18:0);
  }else{
   sitIdx=-1;P.position.set(0,0,4.5);legs.forEach(g=>g.rotation.x=0);arms.forEach(g=>{g.rotation.x=0;g.rotation.z=0});
   const a=t/6500,r=cam.aspect<1?11:9.5;
