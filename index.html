@@ -119,7 +119,7 @@ const R=(id,c,t,rec,set)=>({id,c,t,rec,set});
 const M=[
 {n:'Printer Tidak Mencetak',d:'Pelanggan mengirim dokumen, tetapi tidak ada kertas yang keluar.',ic:'🖨️',dev:'printer',x:{sw:'Masalah perangkat lunak'},
 q:[['pw','Printer menyala','Apakah printer menyala (indikator power aktif)?'],['usb','Kabel USB terhubung','Apakah kabel USB printer terhubung ke komputer?'],['det','Printer terdeteksi komputer','Apakah printer terdeteksi di komputer?'],['drv','Driver terpasang','Apakah driver printer sudah terpasang?']],
-r:[R('S1',{det:0,drv:0},'simpulkan masalah perangkat lunak',null,'sw'),
+r:[R('S1',{pw:1,usb:1,drv:0},'simpulkan masalah perangkat lunak',null,'sw'),
 R('R1',{pw:1,usb:0},'periksa koneksi kabel printer.',['Periksa koneksi kabel printer','Colokkan ke port USB lain','Uji cetak kembali']),
 R('R2',{pw:1,usb:1,sw:1},'periksa driver dan konfigurasi koneksi printer.',['Instal atau perbarui driver printer','Periksa pengaturan printer di komputer','Uji kembali proses pencetakan']),
 R('R3',{pw:0},'periksa sumber daya printer.',['Periksa kabel power dan stopkontak','Tekan tombol power kembali','Coba stopkontak lain']),
@@ -128,26 +128,26 @@ R('R4',{pw:1,usb:1,det:0,drv:1},'periksa port dan layanan cetak.',['Periksa port
 q:[['cab','Kabel keyboard terhubung','Apakah kabel keyboard terhubung ke komputer?'],['led','Lampu keyboard menyala','Apakah lampu Num/Caps Lock keyboard menyala?'],['oth','Berfungsi di port USB lain','Apakah keyboard berfungsi di port USB lain?']],
 r:[R('R1',{cab:0},'periksa koneksi keyboard.',['Colokkan ulang kabel keyboard','Periksa konektor dari kerusakan','Uji kembali keyboard']),
 R('R2',{cab:1,led:0,oth:0},'periksa kemungkinan kerusakan keyboard.',['Ganti keyboard dengan unit lain','Uji keyboard di komputer lain','Servis papan sirkuit keyboard']),
-R('R3',{cab:1,oth:1},'periksa port USB awal yang bermasalah.',['Gunakan port USB yang berfungsi','Periksa port dengan perangkat lain','Perbarui driver USB']),
+R('R3',{cab:1,led:0,oth:1},'periksa port USB awal yang bermasalah.',['Gunakan port USB yang berfungsi','Periksa port dengan perangkat lain','Perbarui driver USB']),
 R('R4',{cab:1,led:1,oth:0},'periksa driver dan pengaturan keyboard.',['Instal ulang driver keyboard','Periksa pengaturan bahasa input','Restart komputer'])]},
 {n:'Mouse Tidak Merespons',d:'Kursor di layar diam walaupun mouse digeser.',ic:'🖱️',dev:'mouse',x:{},
-q:[['con','Koneksi mouse terhubung','Apakah koneksi mouse terhubung?'],['sen','Sensor mouse menyala','Apakah sensor di bawah mouse menyala?'],['sur','Permukaan bersih dan rata','Apakah permukaan alas mouse bersih dan rata?']],
+q:[['con','Koneksi mouse terhubung','Apakah koneksi mouse terhubung?'],['sen','Sensor mouse menyala','Apakah sensor di bawah mouse menyala?'],['sur','Permukaan bersih dan rata','Apakah permukaan alas mouse bersih dan rata?'],['drv','Driver mouse normal','Apakah driver mouse terbaca normal di sistem?']],
 r:[R('R1',{con:0},'periksa koneksi mouse.',['Colokkan ulang kabel atau receiver','Coba port USB lain','Uji kembali pergerakan kursor']),
 R('R2',{con:1,sen:0},'periksa sensor atau sumber daya mouse.',['Periksa baterai atau kabel daya','Bersihkan lensa sensor','Ganti mouse jika tetap mati']),
 R('R3',{con:1,sen:1,sur:0},'periksa permukaan alas mouse.',['Gunakan mousepad','Bersihkan permukaan meja','Uji kembali sensor']),
-R('R4',{con:1,sen:1,sur:1},'periksa driver dan pengaturan mouse.',['Perbarui driver mouse','Periksa kecepatan pointer','Restart komputer'])]},
+R('R4',{con:1,sen:1,sur:1,drv:0},'periksa driver dan pengaturan mouse.',['Perbarui driver mouse','Periksa kecepatan pointer','Restart komputer'])]},
 {n:'Monitor Tidak Menampilkan Gambar',d:'Komputer menyala, tetapi layar monitor tetap hitam.',ic:'🖥️',dev:'monitor',x:{},
-q:[['pw','Monitor menyala','Apakah lampu power monitor menyala?'],['cb','Kabel video terhubung','Apakah kabel video (HDMI/VGA) terhubung?'],['inp','Sumber input benar','Apakah sumber input monitor sudah benar?']],
+q:[['pw','Monitor menyala','Apakah lampu power monitor menyala?'],['cb','Kabel video terhubung','Apakah kabel video (HDMI/VGA) terhubung?'],['inp','Sumber input benar','Apakah sumber input monitor sudah benar?'],['gpu','Kartu grafis normal','Apakah kartu grafis dan drivernya berfungsi normal?']],
 r:[R('R1',{pw:0},'periksa daya monitor.',['Periksa kabel power monitor','Coba stopkontak lain','Tekan tombol power monitor']),
 R('R2',{pw:1,cb:0},'periksa kabel video.',['Colokkan kabel HDMI/VGA dengan kencang','Coba kabel video lain','Periksa port di komputer']),
 R('R3',{pw:1,cb:1,inp:0},'ubah sumber input monitor.',['Buka menu input monitor','Pilih HDMI/VGA sesuai kabel','Uji kembali tampilan']),
-R('R4',{pw:1,cb:1,inp:1},'periksa kartu grafis dan driver.',['Pasang ulang kartu grafis','Perbarui driver grafis','Uji dengan monitor lain'])]},
+R('R4',{pw:1,cb:1,inp:1,gpu:0},'periksa kartu grafis dan driver.',['Pasang ulang kartu grafis','Perbarui driver grafis','Uji dengan monitor lain'])]},
 {n:'Speaker Tidak Mengeluarkan Suara',d:'Video diputar normal, tetapi tidak ada suara dari speaker.',ic:'🔊',dev:'speaker',x:{},
-q:[['pw','Speaker menyala','Apakah speaker menyala?'],['cb','Kabel audio terhubung','Apakah kabel audio terhubung ke komputer?'],['mu','Volume dalam kondisi mute','Apakah volume komputer dalam kondisi mute?']],
+q:[['pw','Speaker menyala','Apakah speaker menyala?'],['cb','Kabel audio terhubung','Apakah kabel audio terhubung ke komputer?'],['vol','Volume aktif (tidak mute)','Apakah suara komputer aktif dan tidak dalam kondisi mute?'],['drv','Driver audio normal','Apakah driver audio terpasang dengan normal?']],
 r:[R('R1',{pw:0},'periksa daya speaker.',['Periksa adaptor speaker','Nyalakan tombol power','Coba stopkontak lain']),
 R('R2',{pw:1,cb:0},'periksa kabel audio.',['Colokkan kabel ke jack hijau','Coba kabel audio lain','Uji dengan perangkat lain']),
-R('R3',{pw:1,cb:1,mu:1},'aktifkan kembali suara komputer.',['Nonaktifkan mute','Naikkan volume','Uji kembali suara']),
-R('R4',{pw:1,cb:1,mu:0},'periksa driver audio.',['Perbarui driver audio','Pilih perangkat output yang benar','Restart komputer'])]}];
+R('R3',{pw:1,cb:1,vol:0},'aktifkan kembali suara komputer.',['Nonaktifkan mute','Naikkan volume','Uji kembali suara']),
+R('R4',{pw:1,cb:1,vol:1,drv:0},'periksa driver audio.',['Perbarui driver audio','Pilih perangkat output yang benar','Restart komputer'])]}];
 
 /* ===== DATA AVATAR PEMERAN ===== */
 const AV=[
@@ -310,9 +310,14 @@ function runInf(){st='infer';const m=M[cur];A=infer(m,facts);rc=0;
  show(`<div class="ctr"><div class="p w"><h2>Proses Inferensi</h2><div class="sec"><h3>Fakta yang Diperoleh</h3>${Object.entries(facts).map(([k,v])=>`<div>${v?'✅':'❌'} ${lab(m,k)}: <b>${v?'Ya':'Tidak'}</b></div>`).join('')}</div><div class="sec"><h3>Mesin Inferensi (Forward Chaining)</h3><div id="rl">${m.r.map(r=>`<div class="ru" id="ru${r.id}"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div><div class="bar" style="margin-top:10px"><i id="pb"></i></div></div><div id="nx" style="margin-top:12px"></div></div></div>`);
  m.r.forEach((r,i)=>setTimeout(()=>{if(st!=='infer')return;const e=$('#ru'+r.id);e.classList.add('ck');setTimeout(()=>{e.classList.remove('ck');e.classList.add(A.fired.includes(r)?'on':'off');e.innerHTML+=A.fired.includes(r)?' <b style="color:var(--g)">AKTIF</b>':' <b>TIDAK AKTIF</b>';tone(A.fired.includes(r)?900:300,.08);$('#pb').style.width=(i+1)/m.r.length*100+'%';if(i==m.r.length-1)$('#nx').innerHTML='<button class="b" onclick="result()">Lihat Hasil Diagnosis ▶</button>'},350)},i*800+300))}
 function result(){st='result';const m=M[cur],f=A.finals;rc=0;
+ if(!f.length){
+  tone(360,.16,'sine');
+  show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Tidak Ada Masalah Terdeteksi</h3><p>Semua kondisi pemeriksaan dalam keadaan normal (atau fakta belum mengarah ke kerusakan). Karena tidak ada aturan kerusakan yang aktif, diagnosis tidak dapat disimpulkan.</p></div></div><div class="sec"><h3>Aturan yang Aktif</h3>Tidak ada</div><div class="sec"><h3>Fakta Pendukung</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')}</div><div class="mot-banner"><b>💡 Petunjuk:</b> Perangkat pada misi ini sedang mengalami gangguan! Ulangi pemeriksaan dan temukan kondisi mana yang bermasalah (<b>Tidak</b>) agar mesin <i>Forward Chaining</i> dapat mendiagnosisnya.</div><div class="row" style="margin-top:14px"><button class="b" onclick="facts={};qi=0;ask()">🔄 Ulangi Pemeriksaan</button><button class="b2" onclick="missions()">🏠 Menu Misi</button></div></div></div>`);
+  return;
+ }
  const others=M.filter((_,i)=>i!==cur).map(x=>x.r.find(r=>r.rec).rec[0]).sort(()=>Math.random()-.5).slice(0,2);
- A.ropts=m.r.filter(r=>r.rec).map(r=>r.id);A.copts=f.length?[f[0].rec[0],...others].sort(()=>Math.random()-.5):[];
- show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Kesimpulan</h3>${!f.length?'Informasi belum cukup: tidak ada aturan yang cocok dengan fakta.':f.length>1?'Beberapa kemungkinan cocok, diperlukan pemeriksaan tambahan:<br>':''}${f.map(r=>'Kemungkinan: '+r.t).join('<br>')}</div></div><div class="sec"><h3>Aturan yang Aktif</h3>${A.fired.map(r=>`<div class="ru on"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')||'Tidak ada'}</div><div class="sec"><h3>Fakta Pendukung</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')}</div>
+ A.ropts=m.r.filter(r=>r.rec).map(r=>r.id);A.copts=[f[0].rec[0],...others].sort(()=>Math.random()-.5);
+ show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Kesimpulan</h3>${f.length>1?'Beberapa kemungkinan cocok, diperlukan pemeriksaan tambahan:<br>':''}${f.map(r=>'Kemungkinan: '+r.t).join('<br>')}</div></div><div class="sec"><h3>Aturan yang Aktif</h3>${A.fired.map(r=>`<div class="ru on"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')||'Tidak ada'}</div><div class="sec"><h3>Fakta Pendukung</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')}</div>
  <div class="sec"><h3>Uji Pemahaman (+20 poin)</h3><p>1. Aturan mana yang menghasilkan kesimpulan?</p><div class="row" style="margin:6px 0">${A.ropts.map(id=>`<button class="o" onclick="pickR('${id}',this)">${id}</button>`).join('')}</div><p>2. Rekomendasi utama yang tepat?</p><div style="display:grid;gap:6px;margin-top:6px">${A.copts.map((t,i)=>`<button class="o" onclick="pickC(${i},this)">${t}</button>`).join('')}</div></div><div id="rec"></div></div></div>`)}
 function pickR(id,b){if(rc&2)return;rc|=2;const ok=A.finals.some(r=>r.id===id);sc.r=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function pickC(i,b){if(rc&4)return;rc|=4;const ok=A.copts[i]===A.finals[0].rec[0];sc.c=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
