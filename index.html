@@ -169,10 +169,10 @@ R('R2',{con:1,sen:0},'periksa sensor atau sumber daya mouse.',['Periksa baterai 
 R('R3',{con:1,sen:1,sur:0},'periksa permukaan alas mouse.',['Gunakan mousepad','Bersihkan permukaan meja','Uji kembali sensor']),
 R('R4',{con:1,sen:1,sur:1,drv:0},'periksa driver dan pengaturan mouse.',['Perbarui driver mouse','Periksa kecepatan pointer','Restart komputer'])],
 cases:[
- {f:{con:0,sen:0,sur:1,drv:1},act:'🔌 Colokkan Kabel Mouse ke Port USB',tip:{con:'Cek sudut "Kabel/Belakang": kabel mouse terlepas dari PC!',sen:'Lihat sudut "Detail": cahaya merah di bawah mouse mati.',sur:'Lihat meja: terdapat mousepad biru yang bersih dan rata.',drv:'Lihat layar monitor PC: Driver Mouse tertulis NORMAL ✓.'}},
- {f:{con:1,sen:0,sur:1,drv:1},act:'🔋 Periksa Daya / Ganti Unit Mouse',tip:{con:'Kabel mouse tampak terpasang rapi ke CPU.',sen:'Lihat sudut "Detail": lampu sensor di bawah mouse MATI total!',sur:'Mousepad biru di meja dalam keadaan bersih dan rata.',drv:'Lihat layar PC: Driver Mouse tertulis NORMAL ✓.'}},
- {f:{con:1,sen:1,sur:0,drv:1},act:'🧼 Pasang Mousepad & Bersihkan Meja',tip:{con:'Kabel mouse terpasang ke CPU.',sen:'Lihat sudut "Detail": sinar merah sensor di bawah mouse MENYALA!',sur:'Lihat bawah mouse: tidak ada mousepad dan permukaan meja kotor/kasar!',drv:'Lihat layar PC: Driver Mouse tertulis NORMAL ✓.'}},
- {f:{con:1,sen:1,sur:1,drv:0},act:'💿 Perbarui Driver Mouse di PC',tip:{con:'Kabel mouse terpasang ke CPU.',sen:'Sinar merah sensor mouse menyala terang.',sur:'Mouse berada di atas mousepad yang bersih dan rata.',drv:'Lihat layar monitor PC: status Driver Mouse tertulis ERROR (!)!'}}
+ {f:{con:0,sen:0,sur:1,drv:1},act:'🔌 Colokkan Kabel Mouse ke Port USB',tip:{con:'Cek kabel mouse!',sen:'Balik mouse untuk cek sensor!',sur:'Mousepad biru bersih.',drv:'Cek driver di layar PC.'}},
+ {f:{con:1,sen:0,sur:1,drv:1},act:'🔋 Periksa Daya / Ganti Unit Mouse',tip:{con:'Kabel terpasang.',sen:'Balik mouse: sensor mati!',sur:'Mousepad biru bersih.',drv:'Driver normal.'}},
+ {f:{con:1,sen:1,sur:0,drv:1},act:'🧼 Bersihkan Meja & Pasang Mousepad',tip:{con:'Kabel terpasang.',sen:'Balik mouse: sensor menyala merah!',sur:'Meja kotor & tanpa mousepad!',drv:'Driver normal.'}},
+ {f:{con:1,sen:1,sur:1,drv:0},act:'💿 Perbarui Driver Mouse di PC',tip:{con:'Kabel terpasang.',sen:'Balik mouse: sensor menyala merah!',sur:'Mousepad biru bersih.',drv:'Layar PC: Driver Error!'}}
 ]},
 {n:'Monitor Tidak Menampilkan Gambar',d:'Komputer menyala, tetapi layar monitor tetap hitam.',ic:'🖥️',dev:'monitor',deskNo:'04',x:{},
 q:[['pw','Monitor menyala','Apakah lampu power monitor menyala?'],['cb','Kabel video terhubung','Apakah kabel video (HDMI/VGA) terhubung ke CPU?'],['inp','Sumber input benar','Apakah sumber input monitor sesuai kabel (HDMI)?'],['gpu','Kartu grafis normal','Apakah indikator GPU & driver grafis di CPU normal?']],
@@ -313,7 +313,7 @@ addEventListener('pointerdown',e=>{unlockAudio();if(uiPref!=='auto')return;if(e.
 
 /* ===== STATE & UI ===== */
 let st='menu',cur=0,qi=0,facts={},sc={f:10,r:0,c:0},A=null,rc=0,seenGoal=false,repT=null;
-let curCase=null,lastCaseIdx={},mistakes=0,camView=0,repaired=false,warnTxt='',sitIdx=-1,lastPos=null,focusOff={x:0,y:0,z:0};
+let curCase=null,lastCaseIdx={},mistakes=0,camView=0,repaired=false,warnTxt='',sitIdx=-1,lastPos=null,focusOff={x:0,y:0,z:0},mouseFlip=false;
 const show=h=>{ui.innerHTML=h;tone(520,.05)};
 const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.values(S.d).reduce((a,b)=>a+b.stars,0),allDone=()=>M.every((_,i)=>S.d[i]);
 function closeAnn(){const e=$('#ann-mo');if(e)e.remove()}
@@ -368,7 +368,7 @@ function renderPlayHud(){
  bindJoy();updateSitBtn();
 }
 function play(i){
- cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';sitIdx=-1;lastPos=null;focusOff={x:0,y:0,z:0};playZoom=1;camDist=2.45;sc={f:10,r:0,c:0};A=null;
+ cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';mouseFlip=false;sitIdx=-1;lastPos=null;focusOff={x:0,y:0,z:0};playZoom=1;camDist=2.45;sc={f:10,r:0,c:0};A=null;
  curCase=pickScenario(i);
  updateAllStations();
  P.position.set(0,0,4.5);py=0;vy=0;onG=true;jumps=0;yaw=0;pitch=.35;
@@ -386,7 +386,7 @@ function updateSitBtn(){
 }
 function standUp(){
  if(sitIdx<0)return;
- const dv=DV[sitIdx];sitIdx=-1;focusOff={x:0,y:0,z:0};
+ const dv=DV[sitIdx];sitIdx=-1;mouseFlip=false;focusOff={x:0,y:0,z:0};
  if(lastPos&&!blocked(lastPos.x,lastPos.z,lastPos.y||0)){P.position.set(lastPos.x,lastPos.y||0,lastPos.z);P.rotation.y=lastPos.rot;py=lastPos.y||0}
  else{if(dv)P.position.set(dv.x,0,dv.z+1.52);py=0}
  vy=0;onG=true;jumps=0;yaw=0;pitch=.35;
@@ -419,6 +419,15 @@ function act(){
  }
 }
 
+function toggleMouseFlip(){
+ mouseFlip=!mouseFlip;
+ tone(mouseFlip?760:480,.08,'triangle');
+ if(mouseFlip&&(st==='consult'||sitIdx===2)){
+  camView=0;yaw=.28;pitch=.36;camDist=.95;
+  focusOff={x:.12,y:-.06,z:.22};
+ }
+ if(st==='consult')ask();
+}
 function setCamView(v,silent=0){
  camView=v;focusOff={x:0,y:0,z:0};
  if(v===0){yaw=.68;pitch=.28;camDist=2.45}
@@ -439,58 +448,61 @@ function ask(){
     <button class="b2 back" onclick="cback()" title="${qi>0?'Pertanyaan Sebelumnya':'Kembali'}">←</button>
     <button class="b2" style="padding:7px 11px;font-size:12px" onclick="resumePlay()" title="Berdiri di posisi terakhir">🧍 Berdiri</button>
    </div>
-   <div class="cam-pills">${views.map((v,idx)=>`<button class="cam-pill ${camView===idx?'cur':''}" onclick="setCamView(${idx})">${v}</button>`).join('')}<button class="cam-pill" onclick="zoomBy(-.35);tone(700,.04)" title="Perbesar">🔍+</button><button class="cam-pill" onclick="zoomBy(.35);tone(500,.04)" title="Perkecil">🔍−</button></div>
+   <div class="cam-pills">${views.map((v,idx)=>`<button class="cam-pill ${camView===idx?'cur':''}" onclick="setCamView(${idx})">${v}</button>`).join('')}${cur===2?`<button class="cam-pill ${mouseFlip?'cur':''}" onclick="toggleMouseFlip()" title="Balik Mouse untuk cek sensor bawah">${mouseFlip?'🖱️ Kembalikan Mouse':'🔄 Balik Mouse'}</button>`:''}<button class="cam-pill" onclick="zoomBy(-.35);tone(700,.04)" title="Perbesar">🔍+</button><button class="cam-pill" onclick="zoomBy(.35);tone(500,.04)" title="Perkecil">🔍−</button></div>
    <span class="chip" style="background:#071326dd;border:1px solid #16BFFF66">Meja ${m.deskNo} · ${qi+1}/${m.q.length}</span>
   </div>
   <div class="p consult-dock">
    <div class="bar" style="margin-bottom:8px"><i style="width:${qi/m.q.length*100}%"></i></div>
    <div class="row" style="align-items:center;text-align:left;gap:8px">
     <div class="robot">🤖</div>
-    <div class="bub">Seret layar/kursor untuk putar 360°, klik 2x objek untuk fokus, &amp; scroll / cubit / <b>🔍+ 🔍−</b> untuk zoom Meja ${m.deskNo}!</div>
+    <div class="bub">${cur===2?'Gunakan <b>🔄 Balik Mouse</b> untuk melihat sensor di bawah mouse, periksa kebersihan alas, &amp; putar/zoom layar lalu jawab sesuai analisismu!':'Seret layar/kursor untuk putar 360°, klik 2x objek untuk fokus, &amp; scroll / cubit / <b>🔍+ 🔍−</b> untuk zoom Meja '+m.deskNo+', lalu jawab sesuai analisismu!'}</div>
    </div>
    <div class="qn">${m.ic} ${q[2]}</div>
    <div class="row"><button class="yes" onclick="ans(1)">✓ Ya</button><button class="no" onclick="ans(0)">✕ Tidak</button></div>
-   ${warnTxt?`<div class="warn-msg">⚠️ ${warnTxt}</div>`:''}
    <div class="sec" style="margin-top:8px;padding:7px 10px;font-size:12px">Memori kerja: ${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')||'<span style="opacity:.6">kosong</span>'}</div>
   </div>
  </div>`);
 }
-function cback(){warnTxt='';if(qi>0){qi--;delete facts[M[cur].q[qi][0]];ask()}else{resumePlay()}}
+function cback(){if(qi>0){qi--;delete facts[M[cur].q[qi][0]];ask()}else{resumePlay()}}
 function ans(v){
- const m=M[cur],q=m.q[qi],key=q[0],truth=curCase.f[key];
- if(v!==truth){
-  mistakes++;
-  sc.f=Math.max(2,10-mistakes*2);
-  warnTxt=curCase.tip[key]||'Coba cek lagi perangkat 3D-nya dari dekat agar tidak salah!';
-  tone(220,.16,'sawtooth',.06);
-  ask();
-  return;
- }
- warnTxt='';
+ const m=M[cur],key=m.q[qi][0];
  facts[key]=v;tone(v?880:420,.1);qi++;
- if(qi<m.q.length)ask();else runInf();
+ if(qi<m.q.length)ask();
+ else{
+  const matched=m.q.filter(q=>facts[q[0]]===curCase.f[q[0]]).length;
+  mistakes=m.q.length-matched;
+  sc.f=matched===m.q.length?10:Math.floor(matched/m.q.length*10);
+  runInf();
+ }
 }
 
 function runInf(){st='infer';const m=M[cur];A=infer(m,facts);rc=0;
- show(`<div class="ctr"><div class="p w"><h2>Proses Inferensi</h2><div class="sec"><h3>Fakta Terverifikasi (Meja ${m.deskNo})</h3>${Object.entries(facts).map(([k,v])=>`<div>${v?'✅':'❌'} ${lab(m,k)}: <b>${v?'Ya':'Tidak'}</b></div>`).join('')}</div><div class="sec"><h3>Mesin Inferensi (Forward Chaining)</h3><div id="rl">${m.r.map(r=>`<div class="ru" id="ru${r.id}"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div><div class="bar" style="margin-top:10px"><i id="pb"></i></div></div><div id="nx" style="margin-top:12px"></div></div></div>`);
+ show(`<div class="ctr"><div class="p w"><h2>Proses Inferensi</h2><div class="sec"><h3>Fakta Hasil Analisis Anda (Meja ${m.deskNo})</h3>${Object.entries(facts).map(([k,v])=>`<div>${v?'✅':'❌'} ${lab(m,k)}: <b>${v?'Ya':'Tidak'}</b></div>`).join('')}</div><div class="sec"><h3>Mesin Inferensi (Forward Chaining)</h3><div id="rl">${m.r.map(r=>`<div class="ru" id="ru${r.id}"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div><div class="bar" style="margin-top:10px"><i id="pb"></i></div></div><div id="nx" style="margin-top:12px"></div></div></div>`);
  m.r.forEach((r,i)=>setTimeout(()=>{if(st!=='infer')return;const e=$('#ru'+r.id);e.classList.add('ck');setTimeout(()=>{e.classList.remove('ck');e.classList.add(A.fired.includes(r)?'on':'off');e.innerHTML+=A.fired.includes(r)?' <b style="color:var(--g)">AKTIF</b>':' <b>TIDAK AKTIF</b>';tone(A.fired.includes(r)?900:300,.08);$('#pb').style.width=(i+1)/m.r.length*100+'%';if(i==m.r.length-1)$('#nx').innerHTML='<button class="b" onclick="result()">Lihat Hasil Diagnosis ▶</button>'},350)},i*700+250))}
+
+function evalListHtml(m){
+ return m.q.map(q=>{
+  const k=q[0],u=facts[k],tr=curCase.f[k],ok=u===tr;
+  return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-bottom:1px solid #16BFFF22"><span>${q[1]}</span><span>Jawab: <b>${u?'Ya':'Tidak'}</b> · 3D: <b style="color:${ok?'var(--g)':'var(--r)'}">${tr?'Ya':'Tidak'} ${ok?'✓':'✕'}</b></span></div>`;
+ }).join('');
+}
 
 function result(){st='result';const m=M[cur],f=A.finals;rc=0;
  if(!f.length){
-  tone(360,.16,'sine');
-  show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="sec"><h3>Tidak Ada Masalah Terdeteksi</h3><p>Semua kondisi normal sehingga tidak ada aturan kerusakan yang aktif.</p></div><div class="row" style="margin-top:14px"><button class="b" onclick="facts={};qi=0;ask()">🔄 Ulangi Pemeriksaan</button><button class="b2" onclick="missions()">🏠 Menu Misi</button></div></div></div>`);
+  sc.r=0;sc.c=0;tone(360,.16,'sine');
+  show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Tidak Ada Masalah Terdeteksi</h3><p>Berdasarkan jawaban analisis Anda, semua kondisi tampak normal sehingga tidak ada aturan kerusakan yang aktif.</p></div></div><div class="sec"><h3>Evaluasi Pengamatan vs Kondisi 3D</h3>${evalListHtml(m)}</div><div class="mot-banner"><b>💡 Kesimpulan Evaluasi:</b> Perangkat pada Meja ${m.deskNo} sebenarnya memiliki gangguan! Anda bisa langsung menyelesaikan untuk melihat skor atau mengulang analisis agar mendapatkan nilai penuh.</div><div class="row" style="margin-top:14px"><button class="b" onclick="facts={};qi=0;ask()">🔄 Analisis Ulang</button><button class="b2" onclick="done()">Selesaikan &amp; Lihat Skor ▶</button></div></div></div>`);
   return;
  }
  const others=M.filter((_,i)=>i!==cur).map(x=>x.r.find(r=>r.rec).rec[0]).sort(()=>Math.random()-.5).slice(0,2);
  A.ropts=m.r.filter(r=>r.rec).map(r=>r.id);A.copts=[f[0].rec[0],...others].sort(()=>Math.random()-.5);
- show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Kesimpulan</h3>${f.map(r=>'Kemungkinan: '+r.t).join('<br>')}</div></div><div class="sec"><h3>Aturan yang Aktif</h3>${A.fired.map(r=>`<div class="ru on"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div><div class="sec"><h3>Fakta Pendukung</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')}</div>
+ show(`<div class="ctr"><div class="p w"><h2>Hasil Diagnosis</h2><div class="row" style="align-items:center;text-align:left"><div class="robot" style="font-size:clamp(42px,8vw,60px);flex:0 0 auto">${m.ic}</div><div class="sec" style="flex:3;margin-top:0"><h3>Kesimpulan Analisis Anda</h3>${f.map(r=>'Kemungkinan: '+r.t).join('<br>')}</div></div><div class="sec"><h3>Aturan yang Aktif</h3>${A.fired.map(r=>`<div class="ru on"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div><div class="sec"><h3>Fakta Pendukung</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')}</div>
  <div class="sec"><h3>Uji Pemahaman (+20 poin)</h3><p>1. Aturan mana yang menghasilkan kesimpulan?</p><div class="row" style="margin:6px 0">${A.ropts.map(id=>`<button class="o" onclick="pickR('${id}',this)">${id}</button>`).join('')}</div><p>2. Rekomendasi utama yang tepat?</p><div style="display:grid;gap:6px;margin-top:6px">${A.copts.map((t,i)=>`<button class="o" onclick="pickC(${i},this)">${t}</button>`).join('')}</div></div><div id="rec"></div></div></div>`)}
 
 function pickR(id,b){if(rc&2)return;rc|=2;const ok=A.finals.some(r=>r.id===id);sc.r=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function pickC(i,b){if(rc&4)return;rc|=4;const ok=A.copts[i]===A.finals[0].rec[0];sc.c=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function chk(){if(rc!==6)return;$('#rec').innerHTML=`<div class="sec"><h3>Rekomendasi</h3>${A.finals.flatMap(r=>r.rec).map(t=>`<div>✔ ${t}</div>`).join('')}</div><div class="sec" style="border-color:var(--y)"><h3>🔧 Aksi Perbaikan Nyata</h3><p style="font-size:13px;margin:4px 0 8px">Terapkan perbaikan langsung pada Meja ${M[cur].deskNo}:</p><button id="rep-btn" class="b" style="width:100%;text-align:center" onclick="doRepair()">${curCase.act}</button></div>`}
 function doRepair(){
- if(repaired)return;repaired=true;
+ if(repaired)return;repaired=true;mouseFlip=false;
  applyStationVisual(cur,{pw:1,usb:1,det:1,drv:1,cab:1,led:1,oth:1,con:1,sen:1,sur:1,cb:1,inp:1,gpu:1,vol:1});
  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.16,'triangle'),i*90));
  const btn=$('#rep-btn');
@@ -546,11 +558,11 @@ function finalReport(){
 }
 
 function done(){st='done';if(repT){clearTimeout(repT);repT=null}const s=sc.f+sc.r+sc.c,n=Math.ceil(s/10),o=S.d[cur],prevTotal=total();if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();
- const doneAll=allDone(),perfMission=s===30;
+ const doneAll=allDone(),perfMission=s===30,m=M[cur];
  if(perfMission){[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*130));if(!doneAll)launchConfetti(false)}
  else{[440,520,392].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine'),i*150))}
- const hint=!perfMission?(mistakes?'Terdapat salah pengamatan fakta (-'+mistakes*2+' poin). ':'')+(sc.r===0?'Aturan aktif belum tepat. ':'')+(sc.c===0?'Rekomendasi utama belum tepat. ':''):'';
- show(`<div class="ctr"><div class="p w" style="text-align:center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h1 style="color:var(--y)">${perfMission?'Misi Sempurna!':'Misi Selesai!'}</h1><div class="sec" style="text-align:left"><div class="top"><h3>Skor Misi</h3><h2>${s} / 30</h2></div><div class="top"><span>Akurasi pengamatan fakta</span><b>+${sc.f}${mistakes?' (Salah '+mistakes+'x)':''}</b></div><div class="top"><span>Pemahaman aturan aktif</span><b>+${sc.r}</b></div><div class="top"><span>Pemilihan rekomendasi</span><b>+${sc.c}</b></div></div>${perfMission?`<div class="win-banner" style="padding:10px"><b>🌟 Hebat!</b> Pengamatan bukti 3D & jawabanmu tepat semua (${s}/30 · 3★)!</div>`:`<div class="mot-banner" style="padding:10px"><b>💪 Jangan Menyerah!</b> ${hint}Yuk ulangi misi ini dengan teliti dan sungguh-sungguh agar meraih <b>30 poin (3⭐)</b>!</div>`}<div class="row" style="margin-top:14px">${doneAll?`<button class="b" onclick="finalReport()">🏆 Lihat Laporan Akhir</button>`:''}${!perfMission?`<button class="b" onclick="play(${cur})">🔄 Ulangi Misi Ini</button>`:''}${cur<4?`<button class="${doneAll&&perfMission?'b2':'b'}" onclick="play(${cur+1})">▶ Misi Berikutnya</button>`:''}<button class="b2" onclick="missions()">🏠 Ke Menu Misi</button></div><p style="margin-top:10px">Total progres: <b>${total()} / 150 Poin</b> · <b>${stars()} / 15 ⭐</b></p></div></div>`);
+ const hint=!perfMission?(mistakes?'Pengamatan fakta berbeda '+mistakes+'x dari kondisi 3D. ':'')+(sc.r===0&&A.finals.length?'Aturan aktif belum tepat. ':'')+(sc.c===0&&A.finals.length?'Rekomendasi utama belum tepat. ':''):'';
+ show(`<div class="ctr"><div class="p w" style="text-align:center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h1 style="color:var(--y)">${perfMission?'Misi Sempurna!':'Misi Selesai!'}</h1><div class="sec" style="text-align:left"><div class="top"><h3>Skor Misi</h3><h2>${s} / 30</h2></div><div class="top"><span>Akurasi analisis fakta</span><b>+${sc.f}/10 (${m.q.length-mistakes}/${m.q.length} sesuai 3D)</b></div><div class="top"><span>Pemahaman aturan aktif</span><b>+${sc.r}/10</b></div><div class="top"><span>Pemilihan rekomendasi</span><b>+${sc.c}/10</b></div></div>${mistakes?`<div class="sec" style="text-align:left"><h3>Evaluasi Pengamatan vs 3D</h3>${evalListHtml(m)}</div>`:''}${perfMission?`<div class="win-banner" style="padding:10px"><b>🌟 Hebat!</b> Analisis bukti 3D &amp; jawabanmu tepat semua (${s}/30 · 3★)!</div>`:`<div class="mot-banner" style="padding:10px"><b>💪 Jangan Menyerah!</b> ${hint}Yuk ulangi misi ini dengan teliti dan sungguh-sungguh agar meraih <b>30 poin (3⭐)</b>!</div>`}<div class="row" style="margin-top:14px">${doneAll?`<button class="b" onclick="finalReport()">🏆 Lihat Laporan Akhir</button>`:''}${!perfMission?`<button class="b" onclick="play(${cur})">🔄 Ulangi Misi Ini</button>`:''}${cur<4?`<button class="${doneAll&&perfMission?'b2':'b'}" onclick="play(${cur+1})">▶ Misi Berikutnya</button>`:''}<button class="b2" onclick="missions()">🏠 Ke Menu Misi</button></div><p style="margin-top:10px">Total progres: <b>${total()} / 150 Poin</b> · <b>${stars()} / 15 ⭐</b></p></div></div>`);
  if(doneAll&&(cur===M.length-1||(total()===150&&prevTotal<150))){repT=setTimeout(()=>{if(st==='done')finalReport()},850)}
 }
 
@@ -650,10 +662,17 @@ function mkStation(i,x,z){
  for(let a=0;a<3;a++)for(let b=0;b<10;b++)bx(.05,.02,.05,0xdbeafe,-.31+b*.068,.03,-.07+a*.07,kbObj);
  const kbLed=bx(.1,.02,.03,0x35db8b,.26,.03,-.09,kbObj,null,ledMat(0x35db8b));
 
- const pad=bx(.34,.01,.34,0x1e40af,i===2?.1:.32,.005,.22,g);
- const msObj=new THREE.Group();msObj.position.set(i===2?.1:.32,.04,.22);g.add(msObj);
- const msBody=bx(0,0,0,0x334155,0,0,0,msObj,new THREE.SphereGeometry(.09,12,10));msBody.scale.set(.85,.55,1.35);
- const msSen=bx(.08,.01,.08,0xff3b30,0,-.03,0,msObj,null,ledMat(0xff3b30));
+ const mx=i===2?.12:.32;
+ const pad=bx(.44,.012,.4,0x1d4ed8,mx,.006,.22,g);
+ const dirt=new THREE.Group();dirt.position.set(mx,.008,.22);dirt.visible=false;g.add(dirt);
+ [[-.11,.02,.18,.09,0x5c3a21],[.08,-.05,.16,.11,0x4a321f],[-.02,.09,.2,.07,0x3f2a1d],[.12,.08,.1,.08,0x6b4423]].forEach(([dx,dz,dw,dd,dc])=>bx(dw,.008,dd,dc,dx,0,dz,dirt));
+ [[-.14,-.08],[.03,.01],[.15,-.1],[.06,.13],[-.07,.12],[-.15,.07],[.14,.02],[0,-.12]].forEach(([dx,dz],k)=>bx(.025,.014,.025,k%2?0x271c15:0xa16207,dx,.007,dz,dirt));
+
+ const msObj=new THREE.Group();msObj.position.set(mx,.05,.22);g.add(msObj);
+ const msBody=bx(0,0,0,0x334155,0,.01,0,msObj,new THREE.SphereGeometry(.095,14,12));msBody.scale.set(.85,.5,1.35);
+ bx(.13,.012,.21,0x0f172a,0,-.024,0,msObj);
+ const msSen=bx(.04,.014,.05,0xff2d20,0,-.033,.01,msObj,null,ledMat(0xff2d20));
+ const msHalo=bx(0,0,0,0xff6b6b,0,-.032,.01,msObj,new THREE.CylinderGeometry(.044,.044,.006,16),ledMat(0xff5b64));
 
  /* Kabel visual (terhubung vs terlepas) + Perangkat Fokus Misi */
  const usbCable=bx(.04,.04,.46,0x16bfff,.45,.04,-.12,g);
@@ -673,7 +692,7 @@ function mkStation(i,x,z){
   if(i===3)powLed.position.set(.36,.33,monZ+.03);
  }
 
- DV[i]={g,x,z,scr,monLed,kbLed,pad,msSen,usbCable,powCable,powLed,gpuLed,cpuLed};
+ DV[i]={g,x,z,scr,monLed,kbLed,pad,dirt,msObj,msSen,msHalo,usbCable,powCable,powLed,gpuLed,cpuLed};
 }
 [-6,-3,0,3,6].forEach((x,i)=>mkStation(i,x,-5.5));
 const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.05,8,44),new THREE.MeshBasicMaterial({color:0xffd447}));ring.rotation.x=Math.PI/2;sc3.add(ring);
@@ -701,9 +720,11 @@ function drawScreen(d,i,f){
   row(112,'Lampu NumLock:',f.led?'MENYALA ✓':'MATI ✕',f.led);
   row(152,'Uji Port USB Lain:',f.oth?'BERFUNGSI ✓':'GAGAL ✕',f.oth);
  }else if(i===2){
-  row(72,'Koneksi Mouse:',f.con?'TERHUBUNG ✓':'LEPAS ✕',f.con);
-  row(112,'Sensor Optik:',f.sen?'AKTIF ✓':'MATI ✕',f.sen);
-  row(152,'Driver Mouse:',f.drv?'NORMAL ✓':'ERROR (!)',f.drv);
+  row(70,'Kabel Mouse:',f.con?'TERHUBUNG ✓':'LEPAS ✕',f.con);
+  row(106,'Driver Mouse:',f.drv?'NORMAL ✓':'ERROR (!)',f.drv);
+  g.fillStyle='#94a3b8';g.font='bold 14px sans-serif';
+  g.fillText('Sensor: klik "Balik Mouse" (🔄)',16,146);
+  g.fillText('Alas: cek mousepad vs kotoran',16,174);
  }else if(i===3){
   if(!f.pw){g.fillStyle='#020617';g.fillRect(4,4,312,192);tx.needsUpdate=true;return}
   if(!f.cb){
@@ -745,10 +766,10 @@ function applyStationVisual(i,f){
   d.usbCable.position.set(f.cab?-.35:-.45,f.cab?.04:-.12,f.cab?-.05:.2);
   d.usbCable.rotation.y=f.cab?0:.5;
  }else if(i===2){
-  d.msSen.material.color.setHex(f.sen?0xff3b30:offCol);
-  d.msSen.position.y=f.sen?.02:-.03;
-  d.pad.material.color.setHex(f.sur?0x1e40af:0x78350f);
-  d.pad.scale.set(f.sur?1:.7,1,f.sur?1:.7);
+  d.msSen.material.color.setHex(f.sen?0xff2d20:offCol);
+  d.msHalo.visible=!!f.sen;
+  d.pad.visible=!!f.sur;
+  d.dirt.visible=!f.sur;
   d.usbCable.material.color.setHex(f.con?0x16bfff:warnCol);
   d.usbCable.position.set(f.con?.15:.4,f.con?.04:-.12,f.con?-.05:.2);
   d.usbCable.rotation.y=f.con?0:.55;
@@ -834,6 +855,7 @@ addEventListener('keydown',e=>{
  if((e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||e.code.startsWith('Arrow')||e.code==='Space')&&innerWidth>900&&innerHeight>520&&!matchMedia('(pointer: coarse)').matches&&touchMode)applyInputMode(false);
  if(e.code==='Space'&&st==='play'&&!document.querySelector('.mo')){e.preventDefault();if(!e.repeat)jump()}
  if(e.code==='KeyC'&&!e.repeat)sitToggle();
+ if(e.code==='KeyF'&&!e.repeat&&(cur===2||sitIdx===2)&&(st==='consult'||sitIdx===2))toggleMouseFlip();
  if(e.code==='KeyE'&&!e.repeat)act();
  if((e.key==='='||e.key==='+')&&(st==='play'||st==='consult'||st==='result'))zoomBy(-.3);
  if((e.key==='-'||e.key==='_')&&(st==='play'||st==='consult'||st==='result'))zoomBy(.3);
@@ -985,6 +1007,11 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
   cam.position.set(Math.sin(a)*r,3.6,Math.cos(a)*r+1);cam.lookAt(0,1.6,-4);P.rotation.y=.4;
  }
  const dv=DV[cur];ring.visible=st==='play';
+ if(DV[2]&&DV[2].msObj){
+  const flip=mouseFlip&&(cur===2||sitIdx===2)&&(st==='consult'||sitIdx===2);
+  DV[2].msObj.rotation.z+=( (flip?Math.PI:0)-DV[2].msObj.rotation.z )*.2;
+  DV[2].msObj.position.y+=( (flip?.24:.05)-DV[2].msObj.position.y )*.2;
+ }
  if(dv){ring.position.set(dv.x,.96,dv.z);ring.scale.setScalar(1+Math.sin(t/250)*.08);DV.forEach((d,i)=>{d.g.scale.setScalar(i===cur&&st==='play'?1+Math.sin(t/300)*.025:1)})}
  rd.render(sc3,cam);
 }
