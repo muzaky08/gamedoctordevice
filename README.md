@@ -1,28 +1,13 @@
-# Device Doctor: Diagnosis Perangkat Komputer
+# Device Doctor: Lab Komputer Universitas Yatsi Madani
 
-Game simulator 3D edukasi sistem pakar berbasis web. Pemain berperan sebagai teknisi di pusat servis komputer untuk memeriksa perangkat bermasalah (**Printer**, **Keyboard**, **Mouse**, **Monitor**, dan **Speaker**) menggunakan mesin inferensi **Forward Chaining** dengan aturan `IF-THEN`.
+Game simulator 3D edukasi sistem pakar berbasis web berlatar **Lab Komputer Universitas Yatsi Madani**. Pemain berperan sebagai teknisi untuk memeriksa 5 workstation bernomor (`01`–`05`) secara visual, menjawab fakta nyata, menganalisis aturan **Forward Chaining (`IF-THEN`)**, dan melakukan aksi perbaikan langsung.
 
 ## Demo Online
 - https://muzaky08.github.io/gamedoctordevice/
 
 ## Fitur Utama
-- **5 Misi Diagnosis Sistem Pakar** (Printer, Keyboard, Mouse, Monitor, Speaker) dengan animasi proses inferensi *Forward Chaining*.
-- **Pilih & Edit Pemeran (5 Avatar 3D):** Teknisi Neo, Dokter Maya, Raka Arcade, Prof. Byte, dan Robo-Doc AI lengkap dengan pilihan warna kostum.
-- **Lompat Multi-Tap & Pijakan 3D:** Ketuk `Spasi` atau tombol `⬆ LOMPAT` hingga 3x di udara untuk melompat lebih tinggi dan naik ke atas meja, kotak, tanaman, maupun lemari.
-- **Musik Latar Game & Efek Suara (Web Audio API)** yang responsif.
-
-## Kontrol
-### Mode Laptop / Desktop
-- **W A S D / Panah**: Bergerak
-- **Spasi** (ketuk hingga 3x): Lompat lebih tinggi & naik ke atas meja/objek
-- **Seret Mouse**: Mengatur kamera
-- **E**: Memeriksa perangkat misi yang disorot kuning
-- **Tab**: Membuka inventaris fakta
-- **Esc**: Jeda / menu
-
-### Mode Mobile / Layar Sentuh
-- **Joystick (kiri bawah)**: Bergerak
-- **Geser layar**: Mengatur kamera
-- **Tombol ⬆ LOMPAT (kanan bawah, di atas E)**: Lompat / multi-tap untuk naik ke atas meja/objek
-- **Tombol E (kanan bawah)**: Memeriksa perangkat misi
-- **Tombol HUD atas (`🎵`, `🔊`, `🎒`, `🧑‍🔧`, `⏸`)**: Musik, efek suara, inventaris, ganti pemeran, dan jeda
+- **Lab Komputer 3D Universitas Yatsi Madani:** Karpet biru bergaris kuning, dinding krem, AC, proyektor plafon, banner kampus, serta 5 bilik meja praktikum lengkap (CPU, UPS, monitor dinamis, keyboard, mouse, printer, speaker, kabel, dan lampu LED).
+- **Inspeksi Visual 3D & Skenario Kasus Acak:** Lampu LED, kabel terpasang/terlepas, sensor optik, kondisi alas mouse, dan layar monitor PC menampilkan kondisi kerusakan sebenarnya; pemain dapat memutar sudut kamera (*Depan*, *Kabel/Belakang*, *Layar/Detail*) dan jawaban divalidasi terhadap bukti nyata.
+- **Aksi Perbaikan Nyata + Laporan Akhir:** Setelah diagnosis, pemain menerapkan perbaikan langsung di 3D. Skor total maksimal **150 Poin (15 Bintang)** membuka animasi perayaan confetti dan **Sertifikat Praktikum Digital (unduh PNG)**.
+- **5 Avatar 3D & Warna Kostum:** Teknisi Neo, Dokter Maya, Raka Arcade, Prof. Byte, dan Robo-Doc AI.
+- **Lompat Multi-Tap (3x) & Pijakan 3D** serta **Musik Latar Game & Efek Suara** responsif untuk Laptop dan Mobile.
