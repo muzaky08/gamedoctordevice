@@ -119,7 +119,7 @@ body.touch-ui #pr{bottom:calc(168px + var(--sab))}
  .menu-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
  .menu-btns button:first-child{grid-column:1/-1}
  .consult-wrap{flex-direction:row;align-items:flex-end;gap:10px}
- .consult-top{flex-direction:column;align-items:flex-start}
+ .consult-top{flex-direction:column;align-items:flex-start;max-width:44vw;max-height:92dvh;overflow-y:auto}
  .consult-dock{width:min(360px,54vw);max-height:92dvh;margin:0}
  #joy{width:104px;height:104px;bottom:calc(12px + var(--sab));left:calc(14px + var(--sal))}
  #kn{width:46px;height:46px;margin:-23px 0 0 -23px}
@@ -328,7 +328,7 @@ function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#s
 function modal(t,h){const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="p w"><div class="top"><h2>${t}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>${h}</div>`;ui.appendChild(d);tone(600,.05)}
 const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Duduk & Analisis di Kursi:</b> Dekati meja bilik mana saja lalu tekan <b>C</b> / tombol <b>🪑</b> untuk duduk di hadapan monitor, atau tekan <b>E</b> di meja misi untuk langsung duduk & mulai menganalisis!<br><b>Putar & Zoom Kamera Bebas:</b> Saat duduk atau inspeksi, <b>seret layar/mouse</b> untuk memutar 360° melihat perangkat, gunakan <b>scroll mouse / cubit layar / tombol 🔍+ 🔍−</b> untuk memperbesar/memperkecil tampilan!<br><b>Lompat & Naik Objek:</b> Ketuk <b>Spasi</b> / tombol <b>⬆ LOMPAT</b> hingga 3x untuk naik ke atas meja bilik lab atau lemari.<br><b>Perbaikan & Skor:</b> Selesaikan inferensi <i>Forward Chaining</i>, jawab Uji Pemahaman, lalu klik tombol perbaikan nyata. Raih <b>150 poin (15⭐)</b> untuk memperoleh Sertifikat Praktikum Digital!</p>`);
 const kb=()=>modal('Basis Pengetahuan',M.map((m,i)=>`<div class="sec"><h3>Meja ${m.deskNo} · Misi ${i+1}: ${m.n}</h3>${m.r.map(r=>`<div class="ru" style="font-size:12px"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div>`).join(''));
-const sets=()=>modal('Pengaturan',`<div class="sec top"><span>Pemeran Aktif</span><button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} ${AV[S.av].n}</button></div><div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec top"><span>Mode Tampilan Kontrol</span><button id="set-ui" class="b2" onclick="setUiPref(uiPref==='auto'?'laptop':uiPref==='laptop'?'mobile':'auto')">${uiPref==='auto'?'Otomatis':uiPref==='laptop'?'Laptop':'Mobile'}</button></div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`);
+const sets=()=>{const locked=st==='consult'||st==='infer'||st==='result'||st==='done'||(st==='play'&&sitIdx>=0);modal('Pengaturan',`<div class="sec top"><span>Pemeran Aktif</span>${locked?`<span class="chip">${AV[S.av].ic} ${AV[S.av].n} (berdiri dulu untuk ganti)</span>`:`<button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} ${AV[S.av].n}</button>`}</div><div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec top"><span>Mode Tampilan Kontrol</span><button id="set-ui" class="b2" onclick="setUiPref(uiPref==='auto'?'laptop':uiPref==='laptop'?'mobile':'auto')">${uiPref==='auto'?'Otomatis':uiPref==='laptop'?'Laptop':'Mobile'}</button></div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`)};
 
 function pickAv(id){S.av=id;save();buildPlayer();tone(760,.08,'triangle');const o=$('.mo');if(o){o.remove();avatarModal()}}
 function pickCol(v){S.avCol=v;save();buildPlayer();tone(680,.07,'sine');const o=$('.mo');if(o){o.remove();avatarModal()}}
@@ -500,13 +500,13 @@ function result(){st='result';const m=M[cur],f=A.finals;rc=0;
 
 function pickR(id,b){if(rc&2)return;rc|=2;const ok=A.finals.some(r=>r.id===id);sc.r=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function pickC(i,b){if(rc&4)return;rc|=4;const ok=A.copts[i]===A.finals[0].rec[0];sc.c=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
-function chk(){if(rc!==6)return;$('#rec').innerHTML=`<div class="sec"><h3>Rekomendasi</h3>${A.finals.flatMap(r=>r.rec).map(t=>`<div>✔ ${t}</div>`).join('')}</div><div class="sec" style="border-color:var(--y)"><h3>🔧 Aksi Perbaikan Nyata</h3><p style="font-size:13px;margin:4px 0 8px">Terapkan perbaikan langsung pada Meja ${M[cur].deskNo}:</p><button id="rep-btn" class="b" style="width:100%;text-align:center" onclick="doRepair()">${curCase.act}</button></div>`}
+function chk(){if(rc!==6)return;const diagRule=A.finals[0],matchedCase=M[cur].cases.find(c=>infer(M[cur],c.f).finals[0]?.id===diagRule.id);const actTxt=matchedCase?matchedCase.act:'🔧 Terapkan Perbaikan pada Meja '+M[cur].deskNo;$('#rec').innerHTML=`<div class="sec"><h3>Rekomendasi</h3>${A.finals.flatMap(r=>r.rec).map(t=>`<div>✔ ${t}</div>`).join('')}</div><div class="sec" style="border-color:var(--y)"><h3>🔧 Aksi Perbaikan Nyata</h3><p style="font-size:13px;margin:4px 0 8px">Terapkan perbaikan langsung pada Meja ${M[cur].deskNo}:</p><button id="rep-btn" class="b" style="width:100%;text-align:center" onclick="doRepair()">${actTxt}</button></div>`}
 function doRepair(){
  if(repaired)return;repaired=true;mouseFlip=false;
  applyStationVisual(cur,{pw:1,usb:1,det:1,drv:1,cab:1,led:1,oth:1,con:1,sen:1,sur:1,cb:1,inp:1,gpu:1,vol:1});
  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.16,'triangle'),i*90));
  const btn=$('#rep-btn');
- if(btn){btn.outerHTML=`<div class="win-banner" style="padding:10px;text-align:center">✅ <b>Perangkat Meja ${M[cur].deskNo} berhasil diperbaiki dan kembali normal!</b></div><div class="row" style="margin-top:12px"><button class="b" onclick="done()">Selesaikan Misi ▶</button></div>`}
+ if(btn){btn.outerHTML=`<div class="${mistakes?'mot-banner':'win-banner'}" style="padding:10px;text-align:center">${mistakes?'🔧 <b>Tindakan diterapkan!</b> Mari cek evaluasi kecocokan analisismu dengan kondisi 3D di tahap akhir.':'✅ <b>Perangkat Meja '+M[cur].deskNo+' berhasil diperbaiki dan kembali normal!</b>'}</div><div class="row" style="margin-top:12px"><button class="b" onclick="done()">Selesaikan Misi ▶</button></div>`}
 }
 
 function downloadCert(){
@@ -557,7 +557,7 @@ function finalReport(){
  if(perf){launchConfetti(true);sfxVictory()}else{tone(587,.15,'triangle');setTimeout(()=>tone(784,.2,'triangle'),140)}
 }
 
-function done(){st='done';if(repT){clearTimeout(repT);repT=null}const s=sc.f+sc.r+sc.c,n=Math.ceil(s/10),o=S.d[cur],prevTotal=total();if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();
+function done(){st='done';if(repT){clearTimeout(repT);repT=null}const s=sc.f+sc.r+sc.c,n=s===30?3:s>=20?2:s>=10?1:0,o=S.d[cur],prevTotal=total();if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();
  const doneAll=allDone(),perfMission=s===30,m=M[cur];
  if(perfMission){[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*130));if(!doneAll)launchConfetti(false)}
  else{[440,520,392].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine'),i*150))}
@@ -674,11 +674,11 @@ function mkStation(i,x,z){
  const msSen=bx(.04,.014,.05,0xff2d20,0,-.033,.01,msObj,null,ledMat(0xff2d20));
  const msHalo=bx(0,0,0,0xff6b6b,0,-.032,.01,msObj,new THREE.CylinderGeometry(.044,.044,.006,16),ledMat(0xff5b64));
 
- /* Kabel visual (terhubung vs terlepas) + Perangkat Fokus Misi */
- const usbCable=bx(.04,.04,.46,0x16bfff,.45,.04,-.12,g);
- const powCable=bx(.04,.46,.04,0xff5b64,.72,-.2,-.35,g);
+ /* Kabel visual (terhubung ke CPU/UPS vs terlepas) + Perangkat Fokus Misi */
+ const usbCable=bx(.045,.045,.52,0x16bfff,0,.04,-.12,g);
+ const powCable=bx(.045,.72,.045,0x334155,.86,-.38,-.02,g);
  const powLed=bx(.06,.05,.05,0x35db8b,.55,.28,.22,g,null,ledMat(0x35db8b));
- const gpuLed=bx(.06,.06,.04,0x35db8b,-.68,-.48,.22,g,null,ledMat(0x35db8b));
+ const gpuLed=bx(.06,.06,.04,0x35db8b,-.82,-.60,.28,g,null,ledMat(0x35db8b));
 
  if(i===0){/* Printer di kanan meja 01 */
   bx(.64,.3,.46,0xe2e8f0,.56,.15,.02,g);bx(.48,.04,.3,0x334155,.56,.32,-.04,g);bx(.44,.02,.22,0xffffff,.56,.03,.32,g);
@@ -686,10 +686,9 @@ function mkStation(i,x,z){
  }else if(i===4){/* Speaker di kanan meja 05 */
   bx(.26,.48,.26,0x1e293b,.46,.24,-.06,g);bx(.26,.48,.26,0x1e293b,.84,.24,-.06,g);
   [.46,.84].forEach(sx=>{bx(0,0,0,0x42d7ff,sx,.15,.08,g,new THREE.CylinderGeometry(.08,.08,.03,14)).rotation.x=Math.PI/2;bx(0,0,0,0x111827,sx,.36,.08,g,new THREE.CylinderGeometry(.045,.045,.03,14)).rotation.x=Math.PI/2});
-  powLed.position.set(.46,.42,.08);
+  powLed.position.set(.46,.42,.085);
  }else{
-  powLed.visible=(i===3);
-  if(i===3)powLed.position.set(.36,.33,monZ+.03);
+  powLed.visible=false;
  }
 
  DV[i]={g,x,z,scr,monLed,kbLed,pad,dirt,msObj,msSen,msHalo,usbCable,powCable,powLed,gpuLed,cpuLed};
@@ -755,40 +754,44 @@ function applyStationVisual(i,f){
  const okCol=0x35db8b,offCol=0x222933,warnCol=0xff5b64;
  if(i===0){
   d.powLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x1e293b:warnCol);
-  d.powCable.position.y=f.pw?-.2:-.38;
+  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
+  d.powCable.position.set(f.pw?.82:.68,f.pw?-.38:-.26,f.pw?.06:.35);
+  d.powCable.rotation.x=f.pw?0:.5;
   d.usbCable.material.color.setHex(f.usb?0x16bfff:warnCol);
-  d.usbCable.position.set(f.usb?.2:.55,f.usb?.04:-.12,f.usb?-.12:.12);
-  d.usbCable.rotation.y=f.usb?0:.6;
+  d.usbCable.position.set(f.usb?.18:.52,f.usb?.04:.04,f.usb?-.16:.24);
+  d.usbCable.rotation.y=f.usb?Math.PI/2:.45;
  }else if(i===1){
+  d.powCable.visible=false;
   d.kbLed.material.color.setHex(f.led?okCol:offCol);
   d.usbCable.material.color.setHex(f.cab?0x16bfff:warnCol);
-  d.usbCable.position.set(f.cab?-.35:-.45,f.cab?.04:-.12,f.cab?-.05:.2);
-  d.usbCable.rotation.y=f.cab?0:.5;
+  d.usbCable.position.set(f.cab?-.45:-.42,f.cab?.04:.04,f.cab?-.06:.26);
+  d.usbCable.rotation.y=f.cab?0:.55;
  }else if(i===2){
+  d.powCable.visible=false;
   d.msSen.material.color.setHex(f.sen?0xff2d20:offCol);
   d.msHalo.visible=!!f.sen;
   d.pad.visible=!!f.sur;
   d.dirt.visible=!f.sur;
   d.usbCable.material.color.setHex(f.con?0x16bfff:warnCol);
-  d.usbCable.position.set(f.con?.15:.4,f.con?.04:-.12,f.con?-.05:.2);
-  d.usbCable.rotation.y=f.con?0:.55;
+  d.usbCable.position.set(f.con?-.12:.34,f.con?.04:.04,f.con?-.04:.28);
+  d.usbCable.rotation.y=f.con?.4:-.5;
  }else if(i===3){
   d.monLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x1e293b:warnCol);
-  d.powCable.position.y=f.pw?-.2:-.38;
+  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
+  d.powCable.position.set(f.pw?.76:.52,f.pw?-.38:-.24,f.pw?0:.35);
+  d.powCable.rotation.x=f.pw?0:.5;
   d.usbCable.material.color.setHex(f.cb?0x16bfff:warnCol);
-  d.usbCable.position.set(f.cb?-.1:.25,f.cb?.06:-.12,f.cb?-.25:.15);
-  d.usbCable.rotation.y=f.cb?0:.6;
+  d.usbCable.position.set(f.cb?-.36:.25,f.cb?.06:.04,f.cb?-.22:.22);
+  d.usbCable.rotation.y=f.cb?.35:.65;
   d.gpuLed.material.color.setHex(f.gpu?okCol:warnCol);
  }else if(i===4){
   d.powLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x1e293b:warnCol);
-  d.powCable.position.y=f.pw?-.2:-.38;
+  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
+  d.powCable.position.set(f.pw?.82:.62,f.pw?-.38:-.24,f.pw?.04:.35);
+  d.powCable.rotation.x=f.pw?0:.5;
   d.usbCable.material.color.setHex(f.cb?0x35db8b:warnCol);
-  d.usbCable.position.set(f.cb?.2:.52,f.cb?.04:-.12,f.cb?-.12:.18);
-  d.usbCable.rotation.y=f.cb?0:.6;
+  d.usbCable.position.set(f.cb?.18:.52,f.cb?.04:.04,f.cb?-.16:.26);
+  d.usbCable.rotation.y=f.cb?Math.PI/2:.55;
  }
 }
 
@@ -874,9 +877,11 @@ function focusAt(cx,cy){
  const hits=ray.intersectObjects(dv.g.children,true);
  if(hits.length){
   const pt=hits[0].point;
+  camView=0;
   focusOff={x:Math.max(-1.2,Math.min(1.2,pt.x-dv.x)),y:Math.max(-.4,Math.min(.65,pt.y-1.18)),z:Math.max(-.7,Math.min(.7,pt.z-(dv.z-.06)))};
   camDist=Math.max(.72,Math.min(camDist,1.25));
   tone(780,.06,'triangle');
+  document.querySelectorAll('.cam-pill').forEach((b,k)=>{if(k<3)b.classList.toggle('cur',k===0)});
  }
 }
 let dr=null,pts=new Map(),pinchD=0,lastTapT=0,lastTapX=0,lastTapY=0;
