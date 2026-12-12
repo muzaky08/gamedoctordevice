@@ -85,7 +85,7 @@ body.touch-ui #pr{bottom:calc(164px + var(--sab))}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;display:none}
 .win-banner{background:linear-gradient(135deg,#ffd44733,#16bfff33,#35db8b33);border:2px solid var(--y);border-radius:16px;padding:14px;margin-top:10px;animation:popGlow 1.6s ease-in-out infinite alternate}
 .mot-banner{background:linear-gradient(135deg,#ff5b6422,#ffd44722);border:2px solid #ffd44788;border-radius:16px;padding:14px;margin-top:10px}
-.ann-box{max-width:460px;width:100%;text-align:center;border-color:var(--y);box-shadow:0 0 32px #FFD44755}
+.mo>.p.w.ann-box{max-width:500px;width:100%;text-align:center;border-color:var(--y);box-shadow:0 0 32px #FFD44755}
 .rep-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#0B1D36aa;border:1px solid #16BFFF33;margin-top:6px;text-align:left;flex-wrap:wrap}
 @keyframes popGlow{from{box-shadow:0 0 14px #FFD44755}to{box-shadow:0 0 28px #16BFFF99,0 0 18px #FFD44788}}
 
@@ -258,17 +258,15 @@ applyInputMode(touchMode);
 addEventListener('pointerdown',e=>{unlockAudio();if(e.pointerType==='touch'&&!touchMode)applyInputMode(true);else if(e.pointerType==='mouse'&&innerWidth>900&&innerHeight>520&&!matchMedia('(pointer: coarse)').matches&&touchMode)applyInputMode(false)},{passive:true});
 
 /* ===== STATE & UI ===== */
-let st='menu',cur=0,qi=0,facts={},sc={f:0,r:0,c:0},A=null,rc=0,seenGoal=false,annT=null,repT=null;
+let st='menu',cur=0,qi=0,facts={},sc={f:0,r:0,c:0},A=null,rc=0,seenGoal=false,repT=null;
 const show=h=>{ui.innerHTML=h;tone(520,.05)};
 const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.values(S.d).reduce((a,b)=>a+b.stars,0),allDone=()=>M.every((_,i)=>S.d[i]);
-function closeAnn(){if(annT){clearTimeout(annT);annT=null}const e=$('#ann-mo');if(e)e.remove()}
+function closeAnn(){const e=$('#ann-mo');if(e)e.remove()}
 function showGoalPopup(){
  closeAnn();
  const d=document.createElement('div');d.className='mo';d.id='ann-mo';
- d.innerHTML=`<div class="p w ann-box"><div class="top"><h2>🎯 Pengumuman Target Game</h2><button class="b2 back" onclick="closeAnn()">✕</button></div><div style="font-size:44px;margin:8px 0">🏆⭐</div><p style="font-size:15px;line-height:1.6">Untuk menyelesaikan game ini secara sempurna, kamu harus mencapai total <b>150 Poin</b> atau <b>15 Bintang</b>!</p><div class="sec" style="font-size:13px"><b>Hitungan Skor:</b><br>5 Misi × maksimal <b>30 Poin (3 Bintang)</b> per misi.<br>Jawab pemeriksaan fakta, aturan <i>Forward Chaining</i>, dan rekomendasi dengan teliti!</div><div class="bar" style="margin:12px 0"><i id="ann-bar" style="width:100%;transition:width 6s linear"></i></div><button class="b" style="width:100%;text-align:center" onclick="closeAnn()">Siap, Mengerti! ▶</button></div>`;
+ d.innerHTML=`<div class="p w ann-box"><div class="top"><h2>🎯 Pengumuman Target Game</h2><button class="b2 back" onclick="closeAnn()">✕</button></div><div style="font-size:44px;margin:8px 0">🏆⭐</div><p style="font-size:15px;line-height:1.6">Untuk menyelesaikan game ini secara sempurna, kamu harus mencapai total <b>150 Poin</b> atau <b>15 Bintang</b>!</p><div class="sec" style="font-size:13px;margin-bottom:14px"><b>Hitungan Skor:</b><br>5 Misi × maksimal <b>30 Poin (3 Bintang)</b> per misi.<br>Jawab pemeriksaan fakta, aturan <i>Forward Chaining</i>, dan rekomendasi dengan teliti!</div><button class="b" style="width:100%;text-align:center" onclick="closeAnn()">▶ Mulai Game</button></div>`;
  ui.appendChild(d);tone(660,.08,'triangle');
- requestAnimationFrame(()=>{const b=$('#ann-bar');if(b)b.style.width='0%'});
- annT=setTimeout(closeAnn,6200);
 }
 function toggleBgm(){S.bgm=S.bgm?0:1;save();if(S.bgm)startBgm();else stopBgm();tone(S.bgm?740:320,.08);const b=$('#bgm-btn');if(b){b.classList.toggle('off',!S.bgm);b.title=S.bgm?'Musik: Aktif':'Musik: Mati'}const sb=$('#set-bgm');if(sb)sb.textContent=S.bgm?'Aktif':'Mati'}
 function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#snd-btn');if(b){b.classList.toggle('off',!S.snd);b.textContent=S.snd?'🔊':'🔇';b.title=S.snd?'Suara: Aktif':'Suara: Mati'}const ss=$('#set-snd');if(ss)ss.textContent=S.snd?'Aktif':'Mati'}
