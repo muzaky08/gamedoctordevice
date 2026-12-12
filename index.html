@@ -17,7 +17,7 @@ h1,h2,h3,.f{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15}
 .b:active,.b2:active,.o:active,.yes:active,.no:active,#eb:active,#jb:active{transform:scale(.95)}
 .o.ok{background:#1f9d5d;border-color:var(--g)}.o.bad{background:#a23a42;border-color:var(--r)}
 
-/* Scroll-safe centered containers (never clip top/bottom on small screens) */
+/* Scroll-safe centered containers */
 .ctr{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) calc(16px + var(--sab)) calc(12px + var(--sal));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .ctr>.p.w,.mo>.p.w{margin:auto 0;max-width:100%}
 .mo{position:absolute;inset:0;background:#071326cc;backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) calc(16px + var(--sab)) calc(12px + var(--sal));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;z-index:20}
@@ -25,17 +25,23 @@ h1,h2,h3,.f{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15}
 /* Main Menu */
 .menu-wrap{position:absolute;inset:0;display:flex;align-items:flex-start;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) max(5vw,calc(16px + var(--sal)));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .menu{margin:auto 0;display:flex;flex-direction:column;gap:10px;width:min(310px,100%)}
-.menu-btns{display:flex;flex-direction:column;gap:10px}
-.logo{font:800 clamp(38px,8.5vw,78px)/.88 'Baloo 2';color:#fff;text-shadow:0 0 22px var(--e),0 4px 0 #0b5a99}
+.menu-btns{display:flex;flex-direction:column;gap:9px}
+.logo{font:800 clamp(38px,8.5vw,76px)/.88 'Baloo 2';color:#fff;text-shadow:0 0 22px var(--e),0 4px 0 #0b5a99}
 .tag{background:var(--y);color:#2a1d00;border-radius:8px;padding:4px 10px;font-weight:800;width:fit-content;font-size:clamp(12px,3vw,14px)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:14px 0}
-.card{text-align:center;cursor:pointer;opacity:1;position:relative}.card.lk{opacity:.5;cursor:not-allowed}.card .ic{font-size:clamp(34px,6vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:11px;margin:12px 0}
+.card{text-align:center;cursor:pointer;opacity:1;position:relative}.card.lk{opacity:.5;cursor:not-allowed}.card .ic{font-size:clamp(32px,6vw,42px)}
 .card.cur{border-color:var(--y);box-shadow:0 0 20px #FFD44788}
 .top{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .back{width:42px;height:42px;padding:0;text-align:center;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 
-/* In-Game HUD (flexbox top bar prevents overlap between HUD, buttons, and objective) */
+/* Avatar picker */
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sw{border:2px solid #16BFFF55;border-radius:99px;padding:6px 12px;font:800 12px Nunito,sans-serif;color:var(--w);background:#0B1D36;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sw.cur{border-color:var(--y);box-shadow:0 0 12px #FFD44777}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid #fff6;display:inline-block}
+
+/* In-Game HUD */
 #hud-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:calc(10px + var(--sat)) calc(10px + var(--sar)) 0 calc(10px + var(--sal));pointer-events:none}
 #hud-top>*{pointer-events:auto}
 .hud-left{display:flex;flex-direction:column;gap:8px;max-width:min(54vw,420px)}
@@ -45,21 +51,21 @@ h1,h2,h3,.f{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15}
 .icon-btn.off{opacity:.55}
 .obj{padding:10px 13px;border-radius:14px;max-width:min(250px,42vw);font-size:clamp(11px,2.5vw,13px);line-height:1.35}
 
-/* Keyboard legend (desktop/laptop only, strictly hidden in touch UI) */
+/* Keyboard legend (laptop/desktop only) */
 .leg{position:absolute;left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));font-size:13px;line-height:1.8;padding:12px 14px;border-radius:14px}
 .leg i{font-style:normal;background:#fff;color:#071326;border-radius:5px;padding:1px 6px;margin-right:6px;font-weight:800}
 
 /* Action Prompt */
 #pr{position:absolute;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);background:#071326e8;border:2px solid var(--y);border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(12px,3vw,14px);box-shadow:0 0 18px #FFD44766;display:none;max-width:calc(100vw - 32px);text-align:center;white-space:normal;cursor:pointer;z-index:4}
 
-/* Touch Controls: Joystick bottom-left, Jump + E bottom-right */
+/* Touch Controls */
 #joy{position:absolute;left:calc(16px + var(--sal));bottom:calc(18px + var(--sab));width:122px;height:122px;border-radius:50%;border:2px solid #42D7FF88;background:#0B1D3699;display:none;touch-action:none;z-index:5}
 #kn{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(#42D7FF,#16BFFF);box-shadow:0 0 16px var(--c);pointer-events:none}
 #act-pad{position:absolute;right:calc(18px + var(--sar));bottom:calc(20px + var(--sab));display:none;flex-direction:column;align-items:center;gap:12px;z-index:5;pointer-events:none}
 #act-pad>*{pointer-events:auto}
 #jb,#eb{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;line-height:1}
-#jb{width:62px;height:62px;background:linear-gradient(160deg,#16BFFF,#0c7bb3);color:#fff;border:2px solid #8ae4ffaa;box-shadow:0 0 18px #16BFFF77;font:800 11px Nunito,sans-serif}
-#jb span{font-size:22px;line-height:1}
+#jb{width:64px;height:64px;background:linear-gradient(160deg,#16BFFF,#0c7bb3);color:#fff;border:2px solid #8ae4ffaa;box-shadow:0 0 18px #16BFFF77;font:800 10px Nunito,sans-serif}
+#jb span{font-size:21px;line-height:1}
 #eb{width:74px;height:74px;background:var(--y);color:#2a1d00;font:800 28px 'Baloo 2';border:3px solid #fff6;box-shadow:0 0 20px #FFD44799}
 #eb small{font:800 9px Nunito,sans-serif;letter-spacing:.3px;margin-top:-2px}
 
@@ -75,9 +81,8 @@ body.touch-ui #pr{bottom:calc(164px + var(--sab))}
 .bar{height:12px;border-radius:9px;background:#0B1D36;border:1px solid #16BFFF66;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--e),var(--c));transition:width .5s}
 .ru{padding:8px 10px;border-radius:10px;border:1px solid #16BFFF44;margin-top:7px;font-size:13px;transition:.3s;overflow-wrap:anywhere}.ru.on{border-color:var(--g);background:#35DB8B22}.ru.off{opacity:.5}.ru.ck{border-color:var(--y)}
 .sec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#16BFFF12;border:1px solid #16BFFF44}.sec h3{font-size:clamp(15px,3.2vw,17px);color:var(--y)}
-.w{width:min(720px,100%)}.stars{font-size:clamp(26px,6vw,34px);color:var(--y);text-shadow:0 0 14px var(--y)}
+.w{width:min(740px,100%)}.stars{font-size:clamp(26px,6vw,34px);color:var(--y);text-shadow:0 0 14px var(--y)}
 
-/* Responsive adjustments for mobile portrait & short landscape */
 @media(max-width:600px){
  .menu-wrap{justify-content:center;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab))}
  .menu{margin:auto;text-align:center;align-items:center}
@@ -94,7 +99,7 @@ body.touch-ui #pr{bottom:calc(164px + var(--sab))}
  #joy{width:104px;height:104px;bottom:calc(12px + var(--sab));left:calc(14px + var(--sal))}
  #kn{width:46px;height:46px;margin:-23px 0 0 -23px}
  #act-pad{bottom:calc(12px + var(--sab));right:calc(14px + var(--sar));gap:8px}
- #jb{width:54px;height:54px;font-size:10px}#jb span{font-size:19px}
+ #jb{width:54px;height:54px;font-size:9px}#jb span{font-size:18px}
  #eb{width:64px;height:64px;font-size:24px}
  body.touch-ui #pr{bottom:calc(18px + var(--sab));max-width:calc(100vw - 260px)}
 }
@@ -137,6 +142,23 @@ R('R2',{pw:1,cb:0},'periksa kabel audio.',['Colokkan kabel ke jack hijau','Coba 
 R('R3',{pw:1,cb:1,mu:1},'aktifkan kembali suara komputer.',['Nonaktifkan mute','Naikkan volume','Uji kembali suara']),
 R('R4',{pw:1,cb:1,mu:0},'periksa driver audio.',['Perbarui driver audio','Pilih perangkat output yang benar','Restart komputer'])]}];
 
+/* ===== DATA AVATAR PEMERAN ===== */
+const AV=[
+{id:0,n:'Teknisi Neo',ic:'🧑‍🔧',role:'Teknisi Utama',suit:0x2f3e5c,trim:0xe8ecf4,skin:0xf1c7a0,hair:0x2b1d17,acc:0x16bfff,style:'headset'},
+{id:1,n:'Dokter Maya',ic:'👩‍⚕️',role:'Spesialis Sistem',suit:0xdbeafe,trim:0x38bdf8,skin:0xf3cbb0,hair:0x1e1b2e,acc:0xff5eb8,style:'visor'},
+{id:2,n:'Raka Arcade',ic:'🧢',role:'Teknisi Hardware',suit:0xd9483b,trim:0xffd447,skin:0xe6b58a,hair:0x1f2937,acc:0xffd447,style:'cap'},
+{id:3,n:'Prof. Byte',ic:'🧪',role:'Pakar Inferensi',suit:0x1d8a5b,trim:0xe2e8f0,skin:0xf1c7a0,hair:0xcbd5e1,acc:0xffd447,style:'glasses'},
+{id:4,n:'Robo-Doc AI',ic:'🤖',role:'Asisten Cyber',suit:0x64748b,trim:0x42d7ff,skin:0x94a3b8,hair:0x334155,acc:0x42d7ff,style:'robot'}
+];
+const COLS=[
+{n:'Bawaan',v:null,hex:'linear-gradient(135deg,#16BFFF,#FFD447)'},
+{n:'Biru Neon',v:0x1d4ed8,hex:'#1d4ed8'},
+{n:'Hijau Cyber',v:0x15803d,hex:'#15803d'},
+{n:'Merah',v:0xb91c1c,hex:'#b91c1c'},
+{n:'Ungu',v:0x6d28d9,hex:'#6d28d9'},
+{n:'Emas',v:0xb45309,hex:'#b45309'}
+];
+
 /* ===== MESIN INFERENSI FORWARD CHAINING ===== */
 function infer(m,facts){const wm={...facts},fired=[];let ch=true;
  while(ch){ch=false;for(const r of m.r){if(fired.includes(r))continue;
@@ -147,12 +169,11 @@ const ruleTxt=(m,r)=>'IF '+Object.entries(r.c).map(([k,v])=>lab(m,k)+' = '+(v?'Y
 
 /* ===== AUDIO: MUSIK GAME & EFEK SUARA (Web Audio API) ===== */
 const $=s=>document.querySelector(s),ui=$('#ui');
-let S={d:{},snd:1,bgm:1};try{S=Object.assign(S,JSON.parse(localStorage.getItem('dd')||'{}'))}catch(e){}
-if(S.bgm===undefined)S.bgm=1;
+let S={d:{},snd:1,bgm:1,av:0,avCol:null};try{S=Object.assign(S,JSON.parse(localStorage.getItem('dd')||'{}'))}catch(e){}
+if(S.bgm===undefined)S.bgm=1;if(S.av===undefined||!AV[S.av])S.av=0;
 const save=()=>{try{localStorage.setItem('dd',JSON.stringify(S))}catch(e){}};
 const AC=window.AudioContext||window.webkitAudioContext;let ac=null,bgmTimer=null,step=0;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-// Melodi game ceria bernuansa retro-futuristik (Am - F - C - G, 32 ketukan)
 const MEL=[69,0,72,76,74,0,72,69, 65,0,69,72,74,0,72,0, 72,0,76,79,76,0,72,74, 71,0,74,79,76,0,74,0];
 const BAS=[45,45,57,45,45,45,57,45, 41,41,53,41,41,41,53,41, 48,48,60,48,48,48,60,48, 43,43,55,43,43,43,55,43];
 function ensureAC(){if(!AC)return null;if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
@@ -167,7 +188,7 @@ function note(freq,dur,type,vol,slide){
 }
 function tone(f,d=.08,t='sine',v=.05,slide=0){if(!S.snd)return;ensureAC();note(f,d,t,v,slide)}
 const sfxStep=()=>tone(135,.045,'triangle',.035,75);
-const sfxJump=()=>tone(250,.15,'triangle',.065,590);
+const sfxJump=(n=1)=>tone(230+n*75,.14,'triangle',.065,520+n*115);
 const sfxLand=()=>tone(140,.06,'sine',.04,65);
 function tickBgm(){
  if(!S.bgm||document.hidden||!ac||ac.state!=='running')return;
@@ -195,15 +216,35 @@ const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.v
 function toggleBgm(){S.bgm=S.bgm?0:1;save();if(S.bgm)startBgm();else stopBgm();tone(S.bgm?740:320,.08);const b=$('#bgm-btn');if(b){b.classList.toggle('off',!S.bgm);b.title=S.bgm?'Musik: Aktif':'Musik: Mati'}const sb=$('#set-bgm');if(sb)sb.textContent=S.bgm?'Aktif':'Mati'}
 function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#snd-btn');if(b){b.classList.toggle('off',!S.snd);b.textContent=S.snd?'🔊':'🔇';b.title=S.snd?'Suara: Aktif':'Suara: Mati'}const ss=$('#set-snd');if(ss)ss.textContent=S.snd?'Aktif':'Mati'}
 function modal(t,h){const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="p w"><div class="top"><h2>${t}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>${h}</div>`;ui.appendChild(d);tone(600,.05)}
-const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Lompat:</b> Spasi di laptop, atau tombol ⬆ di kanan bawah pada layar sentuh.<br><b>Kamera:</b> seret mouse atau geser area layar kosong.<br><b>E:</b> periksa perangkat misi yang menyala kuning. <b>Tab / 🎒:</b> inventaris fakta. <b>Esc / ⏸:</b> jeda.<br><br>Dekati perangkat misi, tekan E, jawab pertanyaan pemeriksaan (Ya/Tidak). Fakta masuk ke memori kerja, lalu mesin Forward Chaining mencocokkan aturan IF-THEN. Pilih aturan aktif dan rekomendasi yang benar untuk skor penuh (maks 30).</p>`);
+const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Lompat & Naik Objek:</b> Tekan <b>Spasi</b> (laptop) atau tombol <b>⬆ LOMPAT</b> (layar sentuh). Ketuk berkali-kali (hingga 3x di udara) untuk melompat lebih tinggi dan naik ke atas meja, kotak, atau lemari!<br><b>Kamera:</b> seret mouse atau geser area layar kosong.<br><b>E:</b> periksa perangkat misi yang menyala kuning. <b>Tab / 🎒:</b> inventaris fakta. <b>Esc / ⏸:</b> jeda.<br><br>Dekati perangkat misi, tekan E, jawab pertanyaan pemeriksaan (Ya/Tidak). Fakta masuk ke memori kerja, lalu mesin Forward Chaining mencocokkan aturan IF-THEN. Pilih aturan aktif dan rekomendasi yang benar untuk skor penuh (maks 30).</p>`);
 const kb=()=>modal('Basis Pengetahuan',M.map((m,i)=>`<div class="sec"><h3>Misi ${i+1}: ${m.n}</h3>${m.r.map(r=>`<div class="ru" style="font-size:12px"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div>`).join(''));
-const sets=()=>modal('Pengaturan',`<div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec">Mode kontrol otomatis menyesuaikan Laptop (Keyboard + Mouse) dan Mobile (Joystick + Tombol Sentuh).</div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`);
-function menu(){st='menu';show(`<div class="menu-wrap"><div class="menu"><div class="logo">DEVICE<br>DOCTOR</div><div class="tag">Diagnosis Perangkat Komputer</div><div class="menu-btns"><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game</button><button class="b2" onclick="guide()">📖 Panduan</button><button class="b2" onclick="kb()">🗄️ Basis Pengetahuan</button><button class="b2" onclick="sets()">⚙️ Pengaturan</button><button class="b2" onclick="modal('Keluar','<p style=margin:10px>Terima kasih sudah bermain. Progres tersimpan otomatis; tutup tab untuk keluar.</p>')">⏻ Keluar</button></div></div></div>`)}
-function missions(){st='missions';show(`<div class="ctr"><div class="p w"><div class="top"><button class="b2 back" onclick="menu()">←</button><h2>Pilih Misi</h2><span class="chip">⭐ ${stars()} · Skor ${total()}</span></div><div class="grid">${M.map((m,i)=>{const lk=i>0&&!S.d[i-1],d=S.d[i];return`<div class="p card ${lk?'lk':''} ${!lk&&!d?'cur':''}" onclick="${lk?'':`play(${i})`}"><div class="ic">${lk?'🔒':m.ic}</div><h3>Misi ${i+1}</h3><b>${m.n}</b><p style="font-size:12px;margin:6px 0;opacity:.8">${m.d}</p><div class="stars" style="font-size:22px">${'★'.repeat(d?d.stars:0)}${'☆'.repeat(3-(d?d.stars:0))}</div><div style="font-size:12px">${lk?'Terkunci':d?'Selesai · '+d.score+'/30':'Terbuka'}</div></div>`}).join('')}</div></div></div>`)}
-function play(i){cur=i;st='play';facts={};qi=0;sc={f:0,r:0,c:0};A=null;P.position.set(0,0,4);py=0;vy=0;onG=true;yaw=0;unlockAudio();const m=M[i];
- show(`<div id="hud-top"><div class="hud-left"><div class="p hud">Misi ${i+1}: ${m.n}</div><div class="hud-btns"><button id="bgm-btn" class="b2 icon-btn ${S.bgm?'':'off'}" onclick="toggleBgm()" title="${S.bgm?'Musik: Aktif':'Musik: Mati'}">🎵</button><button id="snd-btn" class="b2 icon-btn ${S.snd?'':'off'}" onclick="toggleSnd()" title="${S.snd?'Suara: Aktif':'Suara: Mati'}">${S.snd?'🔊':'🔇'}</button><button class="b2 icon-btn" onclick="inv()" title="Inventaris">🎒</button><button class="b2 icon-btn" onclick="pause()" title="Jeda">⏸</button></div></div><div class="p obj"><b style="color:var(--y)">Tujuan Misi</b><br>Cari ${m.dev} yang bermasalah (bersinar kuning), dekati lalu tekan E.</div></div><div class="p leg"><i>WASD</i>Bergerak<br><i>Spasi</i>Lompat<br><i>E</i>Periksa<br><i>Tab</i>Inventaris<br><i>Esc</i>Menu</div><div id="pr" onclick="act()"></div><div id="joy"><div id="kn"></div></div><div id="act-pad"><button id="jb" onclick="jump()" aria-label="Lompat"><span>⬆</span>LOMPAT</button><button id="eb" onclick="act()" aria-label="Periksa">E<small>PERIKSA</small></button></div>`);
+const sets=()=>modal('Pengaturan',`<div class="sec top"><span>Pemeran Aktif</span><button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} ${AV[S.av].n}</button></div><div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec">Mode kontrol otomatis menyesuaikan Laptop (Keyboard + Mouse) dan Mobile (Joystick + Tombol Sentuh).</div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`);
+
+function pickAv(id){S.av=id;save();buildPlayer();tone(760,.08,'triangle');const o=$('.mo');if(o){o.remove();avatarModal()}}
+function pickCol(v){S.avCol=v;save();buildPlayer();tone(680,.07,'sine');const o=$('.mo');if(o){o.remove();avatarModal()}}
+function avatarModal(){
+ const curAv=AV[S.av];
+ modal('Pilih & Edit Pemeran',`
+  <p style="font-size:13px;opacity:.85;margin-top:6px">Pilih karakter teknisi yang akan kamu mainkan. Perubahan langsung terlihat pada karakter 3D!</p>
+  <div class="grid">
+   ${AV.map(a=>`<div class="p card ${S.av===a.id?'cur':''}" onclick="pickAv(${a.id})"><div class="ic">${a.ic}</div><b>${a.n}</b><div style="font-size:12px;opacity:.8;margin-top:2px">${a.role}</div><div class="chip" style="margin-top:6px">${S.av===a.id?'✓ Dipilih':'Pilih'}</div></div>`).join('')}
+  </div>
+  <div class="sec">
+   <h3>Edit Warna Kostum (${curAv.n})</h3>
+   <div class="swatches">
+    ${COLS.map(c=>`<button class="sw ${S.avCol===c.v?'cur':''}" onclick="pickCol(${c.v===null?'null':c.v})"><i class="dot" style="background:${c.hex}"></i>${c.n}</button>`).join('')}
+   </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="b" onclick="this.closest('.mo').remove();${st==='menu'?'menu()':st==='missions'?'missions()':''}">✓ Gunakan Pemeran Ini</button></div>
+ `);
+}
+
+function menu(){st='menu';const a=AV[S.av];show(`<div class="menu-wrap"><div class="menu"><div class="logo">DEVICE<br>DOCTOR</div><div class="tag">Diagnosis Perangkat Komputer</div><div class="menu-btns"><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game</button><button class="b2" onclick="avatarModal()">${a.ic} Pemeran: ${a.n}</button><button class="b2" onclick="guide()">📖 Panduan</button><button class="b2" onclick="kb()">🗄️ Basis Pengetahuan</button><button class="b2" onclick="sets()">⚙️ Pengaturan</button><button class="b2" onclick="modal('Keluar','<p style=margin:10px>Terima kasih sudah bermain. Progres tersimpan otomatis; tutup tab untuk keluar.</p>')">⏻ Keluar</button></div></div></div>`)}
+function missions(){st='missions';const a=AV[S.av];show(`<div class="ctr"><div class="p w"><div class="top"><button class="b2 back" onclick="menu()">←</button><h2>Pilih Misi</h2><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="b2" style="padding:6px 11px;font-size:13px" onclick="avatarModal()">${a.ic} ${a.n}</button><span class="chip">⭐ ${stars()} · Skor ${total()}</span></div></div><div class="grid">${M.map((m,i)=>{const lk=i>0&&!S.d[i-1],d=S.d[i];return`<div class="p card ${lk?'lk':''} ${!lk&&!d?'cur':''}" onclick="${lk?'':`play(${i})`}"><div class="ic">${lk?'🔒':m.ic}</div><h3>Misi ${i+1}</h3><b>${m.n}</b><p style="font-size:12px;margin:6px 0;opacity:.8">${m.d}</p><div class="stars" style="font-size:22px">${'★'.repeat(d?d.stars:0)}${'☆'.repeat(3-(d?d.stars:0))}</div><div style="font-size:12px">${lk?'Terkunci':d?'Selesai · '+d.score+'/30':'Terbuka'}</div></div>`}).join('')}</div></div></div>`)}
+function play(i){cur=i;st='play';facts={};qi=0;sc={f:0,r:0,c:0};A=null;P.position.set(0,0,4);py=0;vy=0;onG=true;jumps=0;yaw=0;unlockAudio();const m=M[i];
+ show(`<div id="hud-top"><div class="hud-left"><div class="p hud">Misi ${i+1}: ${m.n}</div><div class="hud-btns"><button id="bgm-btn" class="b2 icon-btn ${S.bgm?'':'off'}" onclick="toggleBgm()" title="${S.bgm?'Musik: Aktif':'Musik: Mati'}">🎵</button><button id="snd-btn" class="b2 icon-btn ${S.snd?'':'off'}" onclick="toggleSnd()" title="${S.snd?'Suara: Aktif':'Suara: Mati'}">${S.snd?'🔊':'🔇'}</button><button class="b2 icon-btn" onclick="inv()" title="Inventaris">🎒</button><button class="b2 icon-btn" onclick="avatarModal()" title="Ganti Pemeran">${AV[S.av].ic}</button><button class="b2 icon-btn" onclick="pause()" title="Jeda">⏸</button></div></div><div class="p obj"><b style="color:var(--y)">Tujuan Misi</b><br>Cari ${m.dev} yang bermasalah (bersinar kuning), dekati lalu tekan E.</div></div><div class="p leg"><i>WASD</i>Bergerak<br><i>Spasi</i>Lompat (3x)<br><i>E</i>Periksa<br><i>Tab</i>Inventaris<br><i>Esc</i>Menu</div><div id="pr" onclick="act()"></div><div id="joy"><div id="kn"></div></div><div id="act-pad"><button id="jb" onclick="jump()" aria-label="Lompat"><span>⬆</span>LOMPAT</button><button id="eb" onclick="act()" aria-label="Periksa">E<small>PERIKSA</small></button></div>`);
  bindJoy()}
-function pause(){if(st!=='play')return;modal('Jeda',`<div class="grid"><button class="b" onclick="this.closest('.mo').remove()">Lanjutkan</button><button class="b2" onclick="missions()">Menu Misi</button><button class="b2" onclick="menu()">Menu Utama</button></div>`)}
+function pause(){if(st!=='play')return;modal('Jeda',`<div class="grid"><button class="b" onclick="this.closest('.mo').remove()">Lanjutkan</button><button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} Ganti Pemeran</button><button class="b2" onclick="missions()">Menu Misi</button><button class="b2" onclick="menu()">Menu Utama</button></div>`)}
 function inv(){if(st!=='play')return;const m=M[cur];modal('Inventaris',`<div class="sec"><h3>Fakta terkumpul</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')||'Belum ada fakta.'}</div><div class="sec">Total skor: ${total()} · ⭐ ${stars()}</div>`)}
 function act(){if(st!=='play'||document.querySelector('.mo'))return;if(near()===cur){tone(700,.1,'triangle');qi=0;ask()}}
 function ask(){st='consult';const m=M[cur],q=m.q[qi];
@@ -224,7 +265,7 @@ function chk(){if(rc!==6)return;$('#rec').innerHTML=`<div class="sec"><h3>Rekome
 function done(){st='done';const s=sc.f+sc.r+sc.c,n=Math.ceil(s/10),o=S.d[cur];if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*150));
  show(`<div class="ctr"><div class="p w" style="text-align:center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h1 style="color:var(--y)">Misi Selesai!</h1><div class="sec" style="text-align:left"><div class="top"><h3>Skor Misi</h3><h2>${s} / 30</h2></div><div class="top"><span>Pengumpulan fakta</span><b>+${sc.f}</b></div><div class="top"><span>Pemahaman aturan aktif</span><b>+${sc.r}</b></div><div class="top"><span>Pemilihan rekomendasi</span><b>+${sc.c}</b></div></div><div class="row" style="margin-top:14px">${cur<4?`<button class="b" onclick="play(${cur+1})">▶ Misi Berikutnya</button>`:''}<button class="b2" onclick="missions()">🏠 Ke Menu Misi</button></div><p style="margin-top:10px">Total skor: ${total()}</p></div></div>`)}
 
-/* ===== LINGKUNGAN 3D ===== */
+/* ===== LINGKUNGAN 3D & OBJEK PIJAKAN ===== */
 const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,1.5));rd.shadowMap.enabled=true;document.body.prepend(rd.domElement);
 const sc3=new THREE.Scene();sc3.background=new THREE.Color(0x0b1d36);sc3.fog=new THREE.Fog(0x0b1d36,14,32);
 const cam=new THREE.PerspectiveCamera(60,1,.1,60);
@@ -237,8 +278,10 @@ bx(16,.1,16,0x9fb3cc,0,-.05,0);bx(16,5,.2,0x13294a,0,2.5,-8);bx(.2,5,16,0x102340
 for(let i=-7;i<=7;i+=2)bx(.05,.02,16,0x7f95b3,i,.01,0);
 const cv=document.createElement('canvas');cv.width=512;cv.height=128;const cx=cv.getContext('2d');cx.fillStyle='#0b1d36';cx.fillRect(0,0,512,128);cx.font='800 46px sans-serif';cx.fillStyle='#42D7FF';cx.shadowColor='#16BFFF';cx.shadowBlur=18;cx.textAlign='center';cx.fillText('Pusat Servis',256,56);cx.fillText('Device Doctor',256,106);
 const sg=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));sg.position.set(0,3.6,-7.85);sc3.add(sg);
-const col=[[-7,0,.2,8],[7,0,.2,8]];
-function desk(x,z){bx(2.2,.12,1.1,0xc9a06a,x,.9,z);bx(.1,.9,.1,0x2b3a55,x-1,.45,z-.45);bx(.1,.9,.1,0x2b3a55,x+1,.45,z-.45);bx(.1,.9,.1,0x2b3a55,x-1,.45,z+.45);bx(.1,.9,.1,0x2b3a55,x+1,.45,z+.45);col.push([x,z,1.2,.65])}
+
+/* col: [centerX, centerZ, halfW, halfD, topY] */
+const col=[];
+function desk(x,z){bx(2.2,.12,1.1,0xc9a06a,x,.9,z);bx(.1,.9,.1,0x2b3a55,x-1,.45,z-.45);bx(.1,.9,.1,0x2b3a55,x+1,.45,z-.45);bx(.1,.9,.1,0x2b3a55,x-1,.45,z+.45);bx(.1,.9,.1,0x2b3a55,x+1,.45,z+.45);col.push([x,z,1.12,.58,.96])}
 const DV=[];
 function mk(i,x,z){desk(x,z);const g=new THREE.Group();g.position.set(x,.96,z);sc3.add(g);
  if(i==0){bx(.9,.4,.6,0xdfe6ef,0,.2,0,g);bx(.7,.05,.4,0x3b4a63,0,.43,-.05,g);bx(.6,.03,.3,0xffffff,0,.05,.4,g)}
@@ -248,30 +291,68 @@ function mk(i,x,z){desk(x,z);const g=new THREE.Group();g.position.set(x,.96,z);s
  if(i==4){bx(.45,.8,.4,0x2d3748,-.4,.4,0,g);bx(.45,.8,.4,0x2d3748,.4,.4,0,g);[-.4,.4].forEach(x=>{bx(0,0,0,0x42d7ff,x,.25,.21,g,new THREE.CylinderGeometry(.13,.13,.04,16)).rotation.x=Math.PI/2;bx(0,0,0,0x111827,x,.6,.21,g,new THREE.CylinderGeometry(.07,.07,.04,16)).rotation.x=Math.PI/2})}
  DV[i]={g,x,z}}
 [-5,-2.5,0,2.5,5].forEach((x,i)=>mk(i,x,-6));
-bx(.5,1.2,.5,0x3b4a63,-7,.6,2);bx(1.4,2.4,.5,0x2d3748,-7.6,1.2,-2);col.push([-7.6,-2,.7,.3]);
-bx(.4,.4,.4,0x6b4f3a,6.5,.2,3);bx(0,0,0,0x2fa86b,6.5,.9,3,sc3,new THREE.SphereGeometry(.5,12,10));col.push([6.5,3,.4,.4]);
-bx(1,.9,1,0x13294a,3,.45,3);col.push([3,3,.55,.55]);
+bx(.5,1.2,.5,0x3b4a63,-7,.6,2);col.push([-7,2,.28,.28,1.2]);
+bx(1.4,2.4,.5,0x2d3748,-7.6,1.2,-2);col.push([-7.6,-2,.72,.28,2.4]);
+bx(.4,.4,.4,0x6b4f3a,6.5,.2,3);bx(0,0,0,0x2fa86b,6.5,.9,3,sc3,new THREE.SphereGeometry(.5,12,10));col.push([6.5,3,.4,.4,1.25]);
+bx(1,.9,1,0x13294a,3,.45,3);col.push([3,3,.52,.52,.9]);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(.9,.04,8,40),new THREE.MeshBasicMaterial({color:0xffd447}));ring.rotation.x=Math.PI/2;sc3.add(ring);
 
-/* pemain + animasi lengan & kaki */
+/* pemain 3D dinamis berdasarkan pilihan avatar */
 const P=new THREE.Group(),legs=[],arms=[];sc3.add(P);
-bx(.5,.6,.3,0x2f3e5c,0,.95,0,P);bx(.54,.2,.34,0xe8ecf4,0,.8,0,P);bx(0,0,0,0xf1c7a0,0,1.45,0,P,new THREE.SphereGeometry(.25,16,12));bx(.52,.2,.5,0x2b1d17,0,1.62,-.03,P);
-const hp=bx(0,0,0,0x16bfff,0,1.5,0,P,new THREE.TorusGeometry(.27,.04,8,20));hp.rotation.y=Math.PI/2;
-[-.14,.14].forEach(x=>{
- const l=bx(.18,.6,.2,0x1f2a44,x,.3,0,P);l.geometry.translate(0,-.3,0);l.position.y=.6;legs.push(l);
- const ar=bx(.14,.5,.16,0x2f3e5c,x>0?.36:-.36,.95,0,P);ar.geometry.translate(0,-.22,0);ar.position.y=1.18;arms.push(ar);
-});
-P.traverse(o=>o.castShadow=true);P.position.set(0,0,4);
+function buildPlayer(){
+ while(P.children.length)P.remove(P.children[0]);
+ legs.length=0;arms.length=0;
+ const a=AV[S.av]||AV[0],suit=S.avCol!==null&&S.avCol!==undefined?S.avCol:a.suit;
+ bx(.5,.6,.3,suit,0,.95,0,P);
+ bx(.54,.18,.34,a.trim,0,.8,0,P);
+ if(a.style==='robot'){
+  bx(.44,.42,.42,a.skin,0,1.46,0,P);
+  const eye=new THREE.Mesh(new THREE.BoxGeometry(.34,.1,.04),new THREE.MeshBasicMaterial({color:a.acc}));
+  eye.position.set(0,1.48,.21);P.add(eye);
+  bx(.05,.2,.05,a.trim,0,1.76,0,P);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0xffd447}));
+  tip.position.set(0,1.88,0);P.add(tip);
+ }else{
+  bx(0,0,0,a.skin,0,1.45,0,P,new THREE.SphereGeometry(.25,16,12));
+  bx(.52,.2,.5,a.hair,0,1.62,-.03,P);
+  if(a.style==='headset'){
+   const hp=bx(0,0,0,a.acc,0,1.5,0,P,new THREE.TorusGeometry(.27,.04,8,20));hp.rotation.y=Math.PI/2;
+  }else if(a.style==='visor'){
+   bx(.46,.32,.26,a.hair,0,1.46,-.12,P);
+   const vis=new THREE.Mesh(new THREE.BoxGeometry(.44,.1,.14),new THREE.MeshBasicMaterial({color:a.acc}));
+   vis.position.set(0,1.48,.18);P.add(vis);
+  }else if(a.style==='cap'){
+   bx(.54,.12,.54,a.acc,0,1.66,-.02,P);
+   bx(.46,.05,.24,a.acc,0,1.6,.28,P);
+  }else if(a.style==='glasses'){
+   bx(.16,.1,.05,a.acc,-.11,1.47,.23,P);
+   bx(.16,.1,.05,a.acc,.11,1.47,.23,P);
+   bx(.1,.03,.04,a.acc,0,1.48,.23,P);
+  }
+ }
+ [-.14,.14].forEach(x=>{
+  const l=bx(.18,.6,.2,0x1f2a44,x,.3,0,P);l.geometry.translate(0,-.3,0);l.position.y=.6;legs.push(l);
+  const ar=bx(.14,.5,.16,suit,x>0?.36:-.36,.95,0,P);ar.geometry.translate(0,-.22,0);ar.position.y=1.18;arms.push(ar);
+ });
+ P.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial)o.castShadow=true});
+}
+buildPlayer();
+P.position.set(0,0,4);
 
-/* kontrol & lompat */
-let yaw=0,pitch=.35,K={},J={x:0,y:0},wt=0,tick=0,py=0,vy=0,onG=true;
-function jump(){if(st!=='play'||document.querySelector('.mo')||!onG)return;vy=6.2;onG=false;sfxJump()}
+/* kontrol, lompat multi-tap, & pijakan 3D */
+let yaw=0,pitch=.35,K={},J={x:0,y:0},wt=0,tick=0,py=0,vy=0,onG=true,jumps=0;
+const MAX_JUMPS=3;
+function jump(){
+ if(st!=='play'||document.querySelector('.mo'))return;
+ if(onG){vy=6.7;onG=false;jumps=1;sfxJump(1)}
+ else if(jumps<MAX_JUMPS){vy=6.4;jumps++;sfxJump(jumps)}
+}
 addEventListener('keydown',e=>{
  unlockAudio();
  K[e.code]=1;
  if((e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||e.code.startsWith('Arrow')||e.code==='Space')&&innerWidth>900&&innerHeight>520&&!matchMedia('(pointer: coarse)').matches&&touchMode)applyInputMode(false);
- if(e.code==='Space'&&st==='play'&&!document.querySelector('.mo')){e.preventDefault();jump()}
- if(e.code==='KeyE')act();
+ if(e.code==='Space'&&st==='play'&&!document.querySelector('.mo')){e.preventDefault();if(!e.repeat)jump()}
+ if(e.code==='KeyE'&&!e.repeat)act();
  if(e.code==='Tab'){e.preventDefault();inv()}
  if(e.code==='Escape')pause();
 });
@@ -286,7 +367,18 @@ function bindJoy(){const j=$('#joy'),k=$('#kn');if(!j)return;J={x:0,y:0};let id=
  j.onpointermove=e=>{if(e.pointerId===id)mv(e)};
  j.onpointerup=j.onpointercancel=()=>{id=null;J={x:0,y:0};k.style.transform=''}}
 function near(){let b=-1,bd=2.2;DV.forEach((d,i)=>{const t=Math.hypot(P.position.x-d.x,P.position.z-(d.z+1));if(t<bd){bd=t;b=i}});return b}
-function blocked(x,z){if(Math.abs(x)>7.4||z>7.4||z<-7.4)return true;return col.some(c=>Math.abs(x-c[0])<c[2]+.35&&Math.abs(z-c[1])<c[3]+.35)}
+function supportY(x,z,y,prev=y){
+ let top=0;
+ const checkY=Math.max(y,prev);
+ for(const c of col){
+  if(Math.abs(x-c[0])<c[2]+.28&&Math.abs(z-c[1])<c[3]+.28&&checkY>=c[4]-.22&&c[4]>top)top=c[4];
+ }
+ return top;
+}
+function blocked(x,z,y){
+ if(Math.abs(x)>7.35||z>7.35||z<-7.35)return true;
+ return col.some(c=>c[4]>y+.16&&Math.abs(x-c[0])<c[2]+.3&&Math.abs(z-c[1])<c[3]+.3);
+}
 let last=performance.now();
 function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05);last=t;
  if(st==='play'){
@@ -295,8 +387,8 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
   if(l>.1){
    if(l>1){ix/=l;iz/=l}
    const mx=(Math.cos(yaw)*ix-Math.sin(yaw)*iz)*3.6*dt,mz=(-Math.sin(yaw)*ix-Math.cos(yaw)*iz)*3.6*dt;
-   if(!blocked(P.position.x+mx,P.position.z))P.position.x+=mx;
-   if(!blocked(P.position.x,P.position.z+mz))P.position.z+=mz;
+   if(!blocked(P.position.x+mx,P.position.z,py))P.position.x+=mx;
+   if(!blocked(P.position.x,P.position.z+mz,py))P.position.z+=mz;
    let a=Math.atan2(mx,mz),d=a-P.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));P.rotation.y+=d*Math.min(1,dt*12);
    if(onG){
     wt+=dt*9;
@@ -308,19 +400,26 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
    legs.forEach(g=>g.rotation.x*=.8);
    arms.forEach(g=>{g.rotation.x*=.8;g.rotation.z*=.8});
   }
-  if(!onG){
+  const floorY=supportY(P.position.x,P.position.z,py);
+  if(!onG||py>floorY+.01){
+   onG=false;
+   const prevY=py;
    vy-=18*dt;py+=vy*dt;
-   if(py<=0){py=0;vy=0;onG=true;sfxLand()}
+   const landY=supportY(P.position.x,P.position.z,py,prevY);
+   if(py<=landY){py=landY;vy=0;onG=true;jumps=0;sfxLand()}
    legs[0].rotation.x=-.45;legs[1].rotation.x=.35;
    arms[0].rotation.x=-.9;arms[1].rotation.x=-.9;
    arms[0].rotation.z=-.35;arms[1].rotation.z=.35;
+  }else{
+   py=floorY;
   }
   P.position.y=py;
   const n=near(),pr=$('#pr');
   if(pr){if(n<0)pr.style.display='none';else{pr.style.display='block';pr.textContent=n===cur?(touchMode?'TAP / [ E ] PERIKSA ':'[ E ] PERIKSA ')+M[cur].dev.toUpperCase():M[n].dev+' bukan perangkat misi ini'}}
   const dist=cam.aspect<1?6.6:5.5;
-  cam.position.set(P.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,1.6+py*.45+Math.sin(pitch)*dist,P.position.z+Math.cos(yaw)*Math.cos(pitch)*dist);
-  cam.lookAt(P.position.x,1.3+py*.45,P.position.z);
+  const camY=Math.min(4.75,1.6+py*.75+Math.sin(pitch)*dist);
+  cam.position.set(P.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,camY,P.position.z+Math.cos(yaw)*Math.cos(pitch)*dist);
+  cam.lookAt(P.position.x,1.3+py*.75,P.position.z);
  }else{
   P.position.y=0;legs.forEach(g=>g.rotation.x=0);arms.forEach(g=>{g.rotation.x=0;g.rotation.z=0});
   const a=t/6000,r=cam.aspect<1?10.5:9;
