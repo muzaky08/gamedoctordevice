@@ -82,6 +82,12 @@ body.touch-ui #pr{bottom:calc(164px + var(--sab))}
 .ru{padding:8px 10px;border-radius:10px;border:1px solid #16BFFF44;margin-top:7px;font-size:13px;transition:.3s;overflow-wrap:anywhere}.ru.on{border-color:var(--g);background:#35DB8B22}.ru.off{opacity:.5}.ru.ck{border-color:var(--y)}
 .sec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#16BFFF12;border:1px solid #16BFFF44}.sec h3{font-size:clamp(15px,3.2vw,17px);color:var(--y)}
 .w{width:min(740px,100%)}.stars{font-size:clamp(26px,6vw,34px);color:var(--y);text-shadow:0 0 14px var(--y)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;display:none}
+.win-banner{background:linear-gradient(135deg,#ffd44733,#16bfff33,#35db8b33);border:2px solid var(--y);border-radius:16px;padding:14px;margin-top:10px;animation:popGlow 1.6s ease-in-out infinite alternate}
+.mot-banner{background:linear-gradient(135deg,#ff5b6422,#ffd44722);border:2px solid #ffd44788;border-radius:16px;padding:14px;margin-top:10px}
+.ann-box{max-width:460px;width:100%;text-align:center;border-color:var(--y);box-shadow:0 0 32px #FFD44755}
+.rep-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#0B1D36aa;border:1px solid #16BFFF33;margin-top:6px;text-align:left;flex-wrap:wrap}
+@keyframes popGlow{from{box-shadow:0 0 14px #FFD44755}to{box-shadow:0 0 28px #16BFFF99,0 0 18px #FFD44788}}
 
 @media(max-width:600px){
  .menu-wrap{justify-content:center;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab))}
@@ -105,6 +111,7 @@ body.touch-ui #pr{bottom:calc(164px + var(--sab))}
 }
 </style></head><body>
 <div id="ui"></div>
+<canvas id="fx"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ===== BASIS PENGETAHUAN (data murni, terpisah dari UI & 3D) ===== */
@@ -190,6 +197,47 @@ function tone(f,d=.08,t='sine',v=.05,slide=0){if(!S.snd)return;ensureAC();note(f
 const sfxStep=()=>tone(135,.045,'triangle',.035,75);
 const sfxJump=(n=1)=>tone(230+n*75,.14,'triangle',.065,520+n*115);
 const sfxLand=()=>tone(140,.06,'sine',.04,65);
+function sfxVictory(){[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>tone(f,.24,'triangle',.08),i*110));setTimeout(()=>{[784,1046,1568].forEach((f,i)=>setTimeout(()=>tone(f,.32,'sine',.07),i*90))},620)}
+
+/* ===== ANIMASI CONFETTI / SEMBURAN PERAYAAN ===== */
+const fx=$('#fx'),fxc=fx.getContext('2d');let fxP=[],fxRaf=0,fxEnd=0;
+function spawnBurst(cx,cy,cnt,spread,vyMin,vyMax){
+ const pal=['#FFD447','#16BFFF','#42D7FF','#35DB8B','#FF5B64','#FF5EB8','#FFFFFF'];
+ for(let i=0;i<cnt;i++){
+  const ang=spread[0]+Math.random()*(spread[1]-spread[0]),sp=vyMin+Math.random()*(vyMax-vyMin);
+  fxP.push({x:cx,y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,sz:5+Math.random()*6,col:pal[i%pal.length],rot:Math.random()*6.28,vr:(Math.random()-.5)*.25,spn:Math.random()*6.28,vs:.12+Math.random()*.18,star:i%5===0});
+ }
+}
+function tickFx(){
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(fx.width!==Math.floor(w*dpr)||fx.height!==Math.floor(h*dpr)){fx.width=Math.floor(w*dpr);fx.height=Math.floor(h*dpr)}
+ fxc.setTransform(dpr,0,0,dpr,0,0);fxc.clearRect(0,0,w,h);
+ const now=performance.now(),fade=now>fxEnd?Math.max(0,1-(now-fxEnd)/900):1;
+ for(let i=fxP.length-1;i>=0;i--){
+  const p=fxP[i];
+  p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.spn+=p.vs;
+  if(p.y>h+40){fxP.splice(i,1);continue}
+  fxc.save();fxc.globalAlpha=fade;fxc.translate(p.x,p.y);fxc.rotate(p.rot);fxc.scale(1,Math.cos(p.spn));
+  fxc.fillStyle=p.col;
+  if(p.star){fxc.beginPath();for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2,b=a+Math.PI/5;fxc.lineTo(Math.cos(a)*p.sz,Math.sin(a)*p.sz);fxc.lineTo(Math.cos(b)*p.sz*.45,Math.sin(b)*p.sz*.45)}fxc.closePath();fxc.fill()}
+  else fxc.fillRect(-p.sz*.6,-p.sz*.35,p.sz*1.2,p.sz*.7);
+  fxc.restore();
+ }
+ if((fxP.length&&fade>0)||now<fxEnd)fxRaf=requestAnimationFrame(tickFx);
+ else{fx.style.display='none';fxRaf=0;fxP=[]}
+}
+function launchConfetti(big=true){
+ fx.style.display='block';
+ const w=innerWidth,h=innerHeight;
+ fxEnd=performance.now()+(big?4200:2200);
+ spawnBurst(w*.12,h*.9,big?65:30,[-1.35,-.55],10,18);
+ spawnBurst(w*.88,h*.9,big?65:30,[-2.6,-1.8],10,18);
+ if(big){
+  spawnBurst(w*.5,h*.28,50,[0,Math.PI*2],4,11);
+  setTimeout(()=>{if(fx.style.display==='block'){spawnBurst(w*.22,h*.88,50,[-1.4,-.6],11,17);spawnBurst(w*.78,h*.88,50,[-2.55,-1.75],11,17)}},900);
+ }
+ if(!fxRaf)fxRaf=requestAnimationFrame(tickFx);
+}
 function tickBgm(){
  if(!S.bgm||document.hidden||!ac||ac.state!=='running')return;
  const duck=st==='play'||st==='menu'?1:.55;
@@ -210,9 +258,18 @@ applyInputMode(touchMode);
 addEventListener('pointerdown',e=>{unlockAudio();if(e.pointerType==='touch'&&!touchMode)applyInputMode(true);else if(e.pointerType==='mouse'&&innerWidth>900&&innerHeight>520&&!matchMedia('(pointer: coarse)').matches&&touchMode)applyInputMode(false)},{passive:true});
 
 /* ===== STATE & UI ===== */
-let st='menu',cur=0,qi=0,facts={},sc={f:0,r:0,c:0},A=null,rc=0;
+let st='menu',cur=0,qi=0,facts={},sc={f:0,r:0,c:0},A=null,rc=0,seenGoal=false,annT=null,repT=null;
 const show=h=>{ui.innerHTML=h;tone(520,.05)};
-const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.values(S.d).reduce((a,b)=>a+b.stars,0);
+const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.values(S.d).reduce((a,b)=>a+b.stars,0),allDone=()=>M.every((_,i)=>S.d[i]);
+function closeAnn(){if(annT){clearTimeout(annT);annT=null}const e=$('#ann-mo');if(e)e.remove()}
+function showGoalPopup(){
+ closeAnn();
+ const d=document.createElement('div');d.className='mo';d.id='ann-mo';
+ d.innerHTML=`<div class="p w ann-box"><div class="top"><h2>🎯 Pengumuman Target Game</h2><button class="b2 back" onclick="closeAnn()">✕</button></div><div style="font-size:44px;margin:8px 0">🏆⭐</div><p style="font-size:15px;line-height:1.6">Untuk menyelesaikan game ini secara sempurna, kamu harus mencapai total <b>150 Poin</b> atau <b>15 Bintang</b>!</p><div class="sec" style="font-size:13px"><b>Hitungan Skor:</b><br>5 Misi × maksimal <b>30 Poin (3 Bintang)</b> per misi.<br>Jawab pemeriksaan fakta, aturan <i>Forward Chaining</i>, dan rekomendasi dengan teliti!</div><div class="bar" style="margin:12px 0"><i id="ann-bar" style="width:100%;transition:width 6s linear"></i></div><button class="b" style="width:100%;text-align:center" onclick="closeAnn()">Siap, Mengerti! ▶</button></div>`;
+ ui.appendChild(d);tone(660,.08,'triangle');
+ requestAnimationFrame(()=>{const b=$('#ann-bar');if(b)b.style.width='0%'});
+ annT=setTimeout(closeAnn,6200);
+}
 function toggleBgm(){S.bgm=S.bgm?0:1;save();if(S.bgm)startBgm();else stopBgm();tone(S.bgm?740:320,.08);const b=$('#bgm-btn');if(b){b.classList.toggle('off',!S.bgm);b.title=S.bgm?'Musik: Aktif':'Musik: Mati'}const sb=$('#set-bgm');if(sb)sb.textContent=S.bgm?'Aktif':'Mati'}
 function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#snd-btn');if(b){b.classList.toggle('off',!S.snd);b.textContent=S.snd?'🔊':'🔇';b.title=S.snd?'Suara: Aktif':'Suara: Mati'}const ss=$('#set-snd');if(ss)ss.textContent=S.snd?'Aktif':'Mati'}
 function modal(t,h){const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="p w"><div class="top"><h2>${t}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>${h}</div>`;ui.appendChild(d);tone(600,.05)}
@@ -240,7 +297,7 @@ function avatarModal(){
 }
 
 function menu(){st='menu';const a=AV[S.av];show(`<div class="menu-wrap"><div class="menu"><div class="logo">DEVICE<br>DOCTOR</div><div class="tag">Diagnosis Perangkat Komputer</div><div class="menu-btns"><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game</button><button class="b2" onclick="avatarModal()">${a.ic} Pemeran: ${a.n}</button><button class="b2" onclick="guide()">📖 Panduan</button><button class="b2" onclick="kb()">🗄️ Basis Pengetahuan</button><button class="b2" onclick="sets()">⚙️ Pengaturan</button><button class="b2" onclick="modal('Keluar','<p style=margin:10px>Terima kasih sudah bermain. Progres tersimpan otomatis; tutup tab untuk keluar.</p>')">⏻ Keluar</button></div></div></div>`)}
-function missions(){st='missions';const a=AV[S.av];show(`<div class="ctr"><div class="p w"><div class="top"><button class="b2 back" onclick="menu()">←</button><h2>Pilih Misi</h2><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="b2" style="padding:6px 11px;font-size:13px" onclick="avatarModal()">${a.ic} ${a.n}</button><span class="chip">⭐ ${stars()} · Skor ${total()}</span></div></div><div class="grid">${M.map((m,i)=>{const lk=i>0&&!S.d[i-1],d=S.d[i];return`<div class="p card ${lk?'lk':''} ${!lk&&!d?'cur':''}" onclick="${lk?'':`play(${i})`}"><div class="ic">${lk?'🔒':m.ic}</div><h3>Misi ${i+1}</h3><b>${m.n}</b><p style="font-size:12px;margin:6px 0;opacity:.8">${m.d}</p><div class="stars" style="font-size:22px">${'★'.repeat(d?d.stars:0)}${'☆'.repeat(3-(d?d.stars:0))}</div><div style="font-size:12px">${lk?'Terkunci':d?'Selesai · '+d.score+'/30':'Terbuka'}</div></div>`}).join('')}</div></div></div>`)}
+function missions(){st='missions';if(repT){clearTimeout(repT);repT=null}const a=AV[S.av],doneAll=allDone();show(`<div class="ctr"><div class="p w"><div class="top"><button class="b2 back" onclick="menu()">←</button><h2>Pilih Misi</h2><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="b2" style="padding:6px 11px;font-size:13px" onclick="avatarModal()">${a.ic} ${a.n}</button><button class="b2" style="padding:6px 11px;font-size:13px" onclick="showGoalPopup()">🎯 Target 150</button><span class="chip">⭐ ${stars()}/15 · Skor ${total()}/150</span></div></div>${doneAll?`<div class="sec top" style="border-color:var(--y)"><span>${total()===150?'🏆 Semua misi sempurna (150/150)!':'📊 Semua 5 misi selesai!'}</span><button class="b" style="padding:7px 12px;font-size:13px" onclick="finalReport()">🏆 Lihat Laporan Akhir</button></div>`:''}<div class="grid">${M.map((m,i)=>{const lk=i>0&&!S.d[i-1],d=S.d[i];return`<div class="p card ${lk?'lk':''} ${!lk&&!d?'cur':''}" onclick="${lk?'':`play(${i})`}"><div class="ic">${lk?'🔒':m.ic}</div><h3>Misi ${i+1}</h3><b>${m.n}</b><p style="font-size:12px;margin:6px 0;opacity:.8">${m.d}</p><div class="stars" style="font-size:22px">${'★'.repeat(d?d.stars:0)}${'☆'.repeat(3-(d?d.stars:0))}</div><div style="font-size:12px">${lk?'Terkunci':d?'Selesai · '+d.score+'/30':'Terbuka'}</div></div>`}).join('')}</div></div></div>`);if(!seenGoal){seenGoal=true;showGoalPopup()}}
 function play(i){cur=i;st='play';facts={};qi=0;sc={f:0,r:0,c:0};A=null;P.position.set(0,0,4);py=0;vy=0;onG=true;jumps=0;yaw=0;unlockAudio();const m=M[i];
  show(`<div id="hud-top"><div class="hud-left"><div class="p hud">Misi ${i+1}: ${m.n}</div><div class="hud-btns"><button id="bgm-btn" class="b2 icon-btn ${S.bgm?'':'off'}" onclick="toggleBgm()" title="${S.bgm?'Musik: Aktif':'Musik: Mati'}">🎵</button><button id="snd-btn" class="b2 icon-btn ${S.snd?'':'off'}" onclick="toggleSnd()" title="${S.snd?'Suara: Aktif':'Suara: Mati'}">${S.snd?'🔊':'🔇'}</button><button class="b2 icon-btn" onclick="inv()" title="Inventaris">🎒</button><button class="b2 icon-btn" onclick="avatarModal()" title="Ganti Pemeran">${AV[S.av].ic}</button><button class="b2 icon-btn" onclick="pause()" title="Jeda">⏸</button></div></div><div class="p obj"><b style="color:var(--y)">Tujuan Misi</b><br>Cari ${m.dev} yang bermasalah (bersinar kuning), dekati lalu tekan E.</div></div><div class="p leg"><i>WASD</i>Bergerak<br><i>Spasi</i>Lompat (3x)<br><i>E</i>Periksa<br><i>Tab</i>Inventaris<br><i>Esc</i>Menu</div><div id="pr" onclick="act()"></div><div id="joy"><div id="kn"></div></div><div id="act-pad"><button id="jb" onclick="jump()" aria-label="Lompat"><span>⬆</span>LOMPAT</button><button id="eb" onclick="act()" aria-label="Periksa">E<small>PERIKSA</small></button></div>`);
  bindJoy()}
@@ -262,8 +319,41 @@ function result(){st='result';const m=M[cur],f=A.finals;rc=0;
 function pickR(id,b){if(rc&2)return;rc|=2;const ok=A.finals.some(r=>r.id===id);sc.r=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function pickC(i,b){if(rc&4)return;rc|=4;const ok=A.copts[i]===A.finals[0].rec[0];sc.c=ok?10:0;b.classList.add(ok?'ok':'bad');tone(ok?900:250,.15);chk()}
 function chk(){if(rc!==6)return;$('#rec').innerHTML=`<div class="sec"><h3>Rekomendasi</h3>${A.finals.flatMap(r=>r.rec).map(t=>`<div>✔ ${t}</div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="b" onclick="done()">Selesaikan Misi ▶</button></div>`}
-function done(){st='done';const s=sc.f+sc.r+sc.c,n=Math.ceil(s/10),o=S.d[cur];if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*150));
- show(`<div class="ctr"><div class="p w" style="text-align:center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h1 style="color:var(--y)">Misi Selesai!</h1><div class="sec" style="text-align:left"><div class="top"><h3>Skor Misi</h3><h2>${s} / 30</h2></div><div class="top"><span>Pengumpulan fakta</span><b>+${sc.f}</b></div><div class="top"><span>Pemahaman aturan aktif</span><b>+${sc.r}</b></div><div class="top"><span>Pemilihan rekomendasi</span><b>+${sc.c}</b></div></div><div class="row" style="margin-top:14px">${cur<4?`<button class="b" onclick="play(${cur+1})">▶ Misi Berikutnya</button>`:''}<button class="b2" onclick="missions()">🏠 Ke Menu Misi</button></div><p style="margin-top:10px">Total skor: ${total()}</p></div></div>`)}
+function finalReport(){
+ if(repT){clearTimeout(repT);repT=null}
+ const old=$('#rep-mo');if(old)old.remove();
+ const tot=total(),stTot=stars(),perf=tot===150&&stTot===15;
+ const lowIdx=M.reduce((best,_,i)=>{const sc1=S.d[i]?S.d[i].score:0,scB=S.d[best]?S.d[best].score:99;return sc1<scB?i:best},0);
+ const d=document.createElement('div');d.className='mo';d.id='rep-mo';
+ d.innerHTML=`<div class="p w" style="text-align:center;border-color:${perf?'var(--y)':'#16BFFF88'}">
+  <div class="top"><h2>${perf?'🎉 SELAMAT! JUARA GAME!':'📊 Laporan Hasil Akhir'}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>
+  <div class="stars" style="margin-top:6px">${perf?'🏆✨⭐⭐⭐✨🏆':'⭐ '+stTot+' / 15 Bintang'}</div>
+  <h1 style="color:${perf?'var(--y)':'var(--c)'};margin:4px 0">${tot} / 150 Poin</h1>
+  ${perf
+   ?`<div class="win-banner"><h3 style="color:var(--y)">🎊 LUAR BIASA! POIN TERTINGGI TERCAPAI! 🎊</h3><p style="margin-top:6px;line-height:1.55">Selamat <b>${AV[S.av].n}</b>! Kamu menuntaskan seluruh 5 misi diagnosis dengan <b>150 Poin & 15 Bintang penuh</b>. Penguasaan sistem pakar <i>Forward Chaining</i> kamu luar biasa!</p></div>`
+   :`<div class="mot-banner"><h3 style="color:var(--y)">💪 Tetap Semangat! Ayo Raih 150 Poin!</h3><p style="margin-top:6px;line-height:1.55">Semua misi sudah selesai, tetapi masih ada beberapa jawaban yang belum tepat (target kelulusan penuh: <b>150 Poin / 15 Bintang</b>). Jangan menyerah — ulangi misi yang belum 30/30 dengan teliti dan sungguh-sungguh, kamu pasti bisa!</p></div>`
+  }
+  <div class="sec" style="text-align:left">
+   <h3>Rincian Skor & Bintang Semua Misi</h3>
+   ${M.map((m,i)=>{const r=S.d[i]||{score:0,stars:0},ok=r.score===30;return`<div class="rep-row"><div><b>${m.ic} Misi ${i+1}: ${m.n}</b><div style="font-size:12px;color:${ok?'var(--g)':'var(--y)'}">${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} · ${r.score}/30 poin ${ok?'(Sempurna)':'(Bisa ditingkatkan)'}</div></div>${!ok?`<button class="b2" style="padding:6px 11px;font-size:12px" onclick="this.closest('.mo').remove();play(${i})">🔄 Ulangi</button>`:'<span class="chip" style="background:#35DB8B33;color:var(--g)">✓ Tuntas</span>'}</div>`}).join('')}
+  </div>
+  <div class="row" style="margin-top:14px">
+   ${perf?`<button class="b" onclick="launchConfetti(true);sfxVictory()">🎉 Semprot Perayaan Lagi!</button>`:`<button class="b" onclick="this.closest('.mo').remove();play(${lowIdx})">🔄 Ulangi Misi Terendah</button>`}
+   <button class="b2" onclick="this.closest('.mo').remove();missions()">🏠 Menu Misi</button>
+   <button class="b2" onclick="this.closest('.mo').remove();menu()">Menu Utama</button>
+  </div>
+ </div>`;
+ ui.appendChild(d);
+ if(perf){launchConfetti(true);sfxVictory()}else{tone(587,.15,'triangle');setTimeout(()=>tone(784,.2,'triangle'),140)}
+}
+function done(){st='done';if(repT){clearTimeout(repT);repT=null}const s=sc.f+sc.r+sc.c,n=Math.ceil(s/10),o=S.d[cur],prevTotal=total();if(!o||s>o.score)S.d[cur]={score:s,stars:n};save();
+ const doneAll=allDone(),perfMission=s===30;
+ if(perfMission){[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*130));if(!doneAll)launchConfetti(false)}
+ else{[440,520,392].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine'),i*150))}
+ const hint=!perfMission?(sc.r===0&&sc.c===0?'Aturan aktif & rekomendasi belum sesuai. ':sc.r===0?'Aturan aktif yang dipilih belum tepat. ':'Rekomendasi utama yang dipilih belum tepat. '):'';
+ show(`<div class="ctr"><div class="p w" style="text-align:center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h1 style="color:var(--y)">${perfMission?'Misi Sempurna!':'Misi Selesai!'}</h1><div class="sec" style="text-align:left"><div class="top"><h3>Skor Misi</h3><h2>${s} / 30</h2></div><div class="top"><span>Pengumpulan fakta</span><b>+${sc.f}</b></div><div class="top"><span>Pemahaman aturan aktif</span><b>+${sc.r}</b></div><div class="top"><span>Pemilihan rekomendasi</span><b>+${sc.c}</b></div></div>${perfMission?`<div class="win-banner" style="padding:10px"><b>🌟 Hebat!</b> Semua jawabanmu pada misi ini tepat (${s}/30 · 3★)!</div>`:`<div class="mot-banner" style="padding:10px"><b>💪 Jangan Menyerah!</b> ${hint}Yuk ulangi misi ini dengan teliti dan sungguh-sungguh agar meraih <b>30 poin (3⭐)</b>!</div>`}<div class="row" style="margin-top:14px">${doneAll?`<button class="b" onclick="finalReport()">🏆 Lihat Laporan Akhir</button>`:''}${!perfMission?`<button class="b" onclick="play(${cur})">🔄 Ulangi Misi Ini</button>`:''}${cur<4?`<button class="${doneAll&&perfMission?'b2':'b'}" onclick="play(${cur+1})">▶ Misi Berikutnya</button>`:''}<button class="b2" onclick="missions()">🏠 Ke Menu Misi</button></div><p style="margin-top:10px">Total progres: <b>${total()} / 150 Poin</b> · <b>${stars()} / 15 ⭐</b></p></div></div>`);
+ if(doneAll&&(cur===M.length-1||(total()===150&&prevTotal<150))){repT=setTimeout(()=>{if(st==='done')finalReport()},850)}
+}
 
 /* ===== LINGKUNGAN 3D & OBJEK PIJAKAN ===== */
 const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,1.5));rd.shadowMap.enabled=true;document.body.prepend(rd.domElement);
