@@ -1020,7 +1020,7 @@ function buildActor(grp,a,colOverride){
  const legC=isF?0x273549:0x1e293b,legW=isF?.15:.18,armW=isF?.12:.14,armX=isF?.30:.36;
  [-.13,.13].forEach(lx=>{
   const l=bx(legW,.60,.18,legC,lx,.3,0,grp);l.geometry.translate(0,-.3,0);l.position.y=.6;lg.push(l);
-  const ar=bx(armW,.48,.15,suit,lx>0?armX:-armX,.95,0,grp);ar.geometry.translate(0,-.21,0);ar.position.y=1.16;ar.push(ar);
+  const arm=bx(armW,.48,.15,suit,lx>0?armX:-armX,.95,0,grp);arm.geometry.translate(0,-.21,0);arm.position.y=1.16;ar.push(arm);
  });
  grp.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial)o.castShadow=true});
  return{legs:lg,arms:ar};
