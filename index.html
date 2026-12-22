@@ -9,7 +9,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:var(--n);color:va
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ui{position:fixed;inset:0;pointer-events:none}
 #ui>*{pointer-events:auto}
-#ui>#hud-top,#ui>.consult-wrap,#ui>#act-pad{pointer-events:none}
+#ui>#hud-top,#ui>.consult-wrap,#ui>#act-pad,#ui>.char-wrap{pointer-events:none}
 h1,h2,h3,.f{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15}
 .p{background:linear-gradient(160deg,#0B1D36ee,#071326f2);border:2px solid #16BFFF66;border-radius:18px;box-shadow:0 0 24px #16BFFF33,inset 0 0 18px #16BFFF14;padding:16px}
 .b,.b2,.yes,.no,.o{font:800 15px/1.25 Nunito,sans-serif;border-radius:12px;padding:10px 15px;border:2px solid #16BFFF66;color:var(--w);background:#0B1D36;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s,background .15s;overflow-wrap:anywhere}
@@ -59,12 +59,15 @@ h1,h2,h3,.f{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15}
 /* Action Prompt */
 #pr{position:absolute;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);background:#071326e8;border:2px solid var(--y);border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(12px,3vw,14px);box-shadow:0 0 18px #FFD44766;display:none;max-width:calc(100vw - 32px);text-align:center;white-space:normal;cursor:pointer;z-index:4}
 
-/* Touch Controls (bottom-right L-pad: Jump above E, Sit beside E) */
+/* Touch Controls (bottom-right grid: Run, Jump, Sit, E) */
 #joy{position:absolute;left:calc(16px + var(--sal));bottom:calc(18px + var(--sab));width:122px;height:122px;border-radius:50%;border:2px solid #42D7FF88;background:#0B1D3699;display:none;touch-action:none;z-index:5}
 #kn{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(#42D7FF,#16BFFF);box-shadow:0 0 16px var(--c);pointer-events:none}
-#act-pad{position:absolute;right:calc(16px + var(--sar));bottom:calc(18px + var(--sab));display:none;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:end;justify-items:center;gap:10px;z-index:5;pointer-events:none}
+#act-pad{position:absolute;right:calc(16px + var(--sar));bottom:calc(18px + var(--sab));display:none;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:end;justify-items:center;gap:9px;z-index:5;pointer-events:none}
 #act-pad>*{pointer-events:auto}
-#jb,#eb,#sb{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;line-height:1}
+#jb,#eb,#sb,#rb{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;line-height:1}
+#rb{grid-column:1;grid-row:1;width:54px;height:54px;background:linear-gradient(160deg,#0f294d,#071326);color:#fff;border:2px solid #42D7FF99;box-shadow:0 0 12px #16BFFF44;font:800 9px Nunito,sans-serif}
+#rb span{font-size:18px;line-height:1;margin-bottom:2px}
+#rb.on,#hud-run.on{background:linear-gradient(160deg,#f59e0b,#d97706);border-color:var(--y);color:#2a1d00;box-shadow:0 0 16px #FFD44788}
 #jb{grid-column:2;grid-row:1;width:62px;height:62px;background:linear-gradient(160deg,#16BFFF,#0c7bb3);color:#fff;border:2px solid #8ae4ffaa;box-shadow:0 0 18px #16BFFF77;font:800 10px Nunito,sans-serif}
 #jb span{font-size:20px;line-height:1}
 #sb{grid-column:1;grid-row:2;width:58px;height:58px;background:linear-gradient(160deg,#1e40af,#13294a);color:#fff;border:2px solid #7dd3fc99;box-shadow:0 0 14px #16BFFF55;font:800 9px Nunito,sans-serif}
@@ -78,14 +81,31 @@ body.touch-ui #joy{display:block}
 body.touch-ui #act-pad{display:grid}
 body.touch-ui #pr{bottom:calc(168px + var(--sab))}
 
-/* Live 3D Close-Up Consultation Dock (leaves 3D workstation clearly visible!) */
+/* Live 3D Close-Up Consultation Dock + Draggable Question Box */
 .consult-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + var(--sat)) calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal));pointer-events:none}
 .consult-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
 .consult-top>*{pointer-events:auto}
 .cam-pills{display:flex;gap:6px;flex-wrap:wrap}
 .cam-pill{font:800 12px Nunito,sans-serif;padding:7px 11px;border-radius:99px;border:2px solid #16BFFF88;background:#071326dd;color:var(--w);cursor:pointer}
 .cam-pill.cur{background:var(--y);color:#2a1d00;border-color:#fff}
-.consult-dock{width:min(680px,100%);margin:0 auto;pointer-events:auto;max-height:50dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:13px 15px}
+.consult-dock{width:min(680px,100%);margin:0 auto;pointer-events:auto;max-height:54dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 13px;z-index:12}
+.consult-dock.dragged{position:fixed;margin:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+.dock-drag{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;margin:-2px -4px 8px;border-radius:10px;background:#16BFFF1f;border:1px dashed #42D7FF66;cursor:grab;touch-action:none;user-select:none;font-size:12px;color:var(--c)}
+.dock-drag:active{cursor:grabbing;background:#16BFFF33}
+.dock-acts{display:flex;gap:5px;align-items:center}
+
+/* 3D Character Selection Stage */
+#ui>.char-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + var(--sat)) calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal));pointer-events:none}
+.char-top,.char-bot{pointer-events:auto}
+.char-bot{width:min(860px,100%);margin:0 auto;padding:12px 14px;max-height:48dvh;overflow-y:auto}
+.char-strip{display:grid;grid-template-columns:repeat(5,minmax(92px,1fr));gap:8px;margin:8px 0}
+.char-item{padding:8px 6px;border-radius:12px;border:2px solid #16BFFF55;background:#0B1D36dd;text-align:center;cursor:pointer;transition:.15s;color:var(--w)}
+.char-item.cur{border-color:var(--y);background:#17325cdd;box-shadow:0 0 16px #FFD44766}
+.char-item.dim{opacity:.42;transform:scale(.96)}
+.char-item .ic{font-size:26px;line-height:1.1}
+.char-item b{display:block;font-size:13px;margin-top:2px}
+.char-item small{font-size:11px;opacity:.8;display:block}
+@media(max-width:600px){.char-strip{grid-template-columns:repeat(3,1fr)}}
 .warn-msg{margin-top:8px;padding:8px 11px;border-radius:10px;background:#ff5b6428;border:1px solid var(--r);color:#ffd5d7;font-size:13px;animation:shake .28s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
@@ -124,6 +144,7 @@ body.touch-ui #pr{bottom:calc(168px + var(--sab))}
  #joy{width:104px;height:104px;bottom:calc(12px + var(--sab));left:calc(14px + var(--sal))}
  #kn{width:46px;height:46px;margin:-23px 0 0 -23px}
  #act-pad{bottom:calc(12px + var(--sab));right:calc(14px + var(--sar));gap:7px}
+ #rb{width:48px;height:48px;font-size:8px}#rb span{font-size:15px}
  #jb{width:52px;height:52px;font-size:9px}#jb span{font-size:17px}
  #sb{width:50px;height:50px;font-size:8px}#sb span{font-size:16px}
  #eb{width:62px;height:62px;font-size:23px}
@@ -199,13 +220,13 @@ cases:[
  {f:{pw:1,cb:1,vol:1,drv:0},act:'💿 Perbarui Driver Audio di PC',tip:{pw:'LED power speaker menyala hijau!',cb:'Kabel audio hijau terpasang ke PC.',vol:'Lihat layar PC: 🔊 Volume 80% (tidak mute).',drv:'Lihat layar monitor PC: Driver Audio tertulis ERROR / BELUM TERPASANG (!)!'}}
 ]}];
 
-/* ===== DATA AVATAR PEMERAN ===== */
+/* ===== DATA AVATAR PEMERAN (2 Laki-laki & 3 Perempuan) ===== */
 const AV=[
-{id:0,n:'Teknisi Neo',ic:'🧑‍🔧',role:'Teknisi Utama',suit:0x2f3e5c,trim:0xe8ecf4,skin:0xf1c7a0,hair:0x2b1d17,acc:0x16bfff,style:'headset'},
-{id:1,n:'Dokter Maya',ic:'👩‍⚕️',role:'Spesialis Sistem',suit:0xdbeafe,trim:0x38bdf8,skin:0xf3cbb0,hair:0x1e1b2e,acc:0xff5eb8,style:'visor'},
-{id:2,n:'Raka Arcade',ic:'🧢',role:'Teknisi Hardware',suit:0xd9483b,trim:0xffd447,skin:0xe6b58a,hair:0x1f2937,acc:0xffd447,style:'cap'},
-{id:3,n:'Prof. Byte',ic:'🧪',role:'Pakar Inferensi',suit:0x1d8a5b,trim:0xe2e8f0,skin:0xf1c7a0,hair:0xcbd5e1,acc:0xffd447,style:'glasses'},
-{id:4,n:'Robo-Doc AI',ic:'🤖',role:'Asisten Cyber',suit:0x64748b,trim:0x42d7ff,skin:0x94a3b8,hair:0x334155,acc:0x42d7ff,style:'robot'}
+{id:0,n:'Rizki',g:'L',ic:'🧑‍🔧',role:'Teknisi Utama (L)',suit:0x1e3a8a,trim:0x38bdf8,skin:0xf1c7a0,hair:0x1c1410,acc:0x16bfff,style:'rizki'},
+{id:1,n:'Zaky',g:'L',ic:'🧢',role:'Spesialis Hardware (L)',suit:0xb91c1c,trim:0xffd447,skin:0xe6b58a,hair:0x111827,acc:0xffd447,style:'zaky'},
+{id:2,n:'Suci',g:'P',ic:'🧕',role:'Analis Sistem (P)',suit:0x0284c7,trim:0xe0f2fe,skin:0xf5d0b5,hair:0x0f766e,acc:0xffd447,style:'suci'},
+{id:3,n:'Silda',g:'P',ic:'👩‍💻',role:'Teknisi Jaringan (P)',suit:0x9333ea,trim:0xf472b6,skin:0xf3cbb0,hair:0x2b1b17,acc:0xf472b6,style:'silda'},
+{id:4,n:'Dwi',g:'P',ic:'👩‍🔬',role:'Pakar Inferensi (P)',suit:0x059669,trim:0xfef08a,skin:0xf1c7a0,hair:0x3b2314,acc:0xffd447,style:'dwi'}
 ];
 const COLS=[
 {n:'Bawaan',v:null,hex:'linear-gradient(135deg,#16BFFF,#FFD447)'},
@@ -314,6 +335,7 @@ addEventListener('pointerdown',e=>{unlockAudio();if(uiPref!=='auto')return;if(e.
 /* ===== STATE & UI ===== */
 let st='menu',cur=0,qi=0,facts={},sc={f:10,r:0,c:0},A=null,rc=0,seenGoal=false,repT=null;
 let curCase=null,lastCaseIdx={},mistakes=0,camView=0,repaired=false,warnTxt='',sitIdx=-1,lastPos=null,focusOff={x:0,y:0,z:0},mouseFlip=false;
+let sprintOn=false,dockPos={x:null,y:null},dockMin=false,charPicked=false,charBack='menu';
 const show=h=>{ui.innerHTML=h;tone(520,.05)};
 const total=()=>Object.values(S.d).reduce((a,b)=>a+b.score,0),stars=()=>Object.values(S.d).reduce((a,b)=>a+b.stars,0),allDone=()=>M.every((_,i)=>S.d[i]);
 function closeAnn(){const e=$('#ann-mo');if(e)e.remove()}
@@ -326,28 +348,66 @@ function showGoalPopup(){
 function toggleBgm(){S.bgm=S.bgm?0:1;save();if(S.bgm)startBgm();else stopBgm();tone(S.bgm?740:320,.08);const b=$('#bgm-btn');if(b){b.classList.toggle('off',!S.bgm);b.title=S.bgm?'Musik: Aktif':'Musik: Mati'}const sb=$('#set-bgm');if(sb)sb.textContent=S.bgm?'Aktif':'Mati'}
 function toggleSnd(){S.snd=S.snd?0:1;save();if(S.snd)tone(660,.08);const b=$('#snd-btn');if(b){b.classList.toggle('off',!S.snd);b.textContent=S.snd?'🔊':'🔇';b.title=S.snd?'Suara: Aktif':'Suara: Mati'}const ss=$('#set-snd');if(ss)ss.textContent=S.snd?'Aktif':'Mati'}
 function modal(t,h){const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="p w"><div class="top"><h2>${t}</h2><button class="b2 back" onclick="this.closest('.mo').remove()">✕</button></div>${h}</div>`;ui.appendChild(d);tone(600,.05)}
-const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak:</b> W A S D / panah (atau joystick kiri di layar sentuh).<br><b>Duduk & Analisis di Kursi:</b> Dekati meja bilik mana saja lalu tekan <b>C</b> / tombol <b>🪑</b> untuk duduk di hadapan monitor, atau tekan <b>E</b> di meja misi untuk langsung duduk & mulai menganalisis!<br><b>Putar & Zoom Kamera Bebas:</b> Saat duduk atau inspeksi, <b>seret layar/mouse</b> untuk memutar 360° melihat perangkat, gunakan <b>scroll mouse / cubit layar / tombol 🔍+ 🔍−</b> untuk memperbesar/memperkecil tampilan!<br><b>Lompat & Naik Objek:</b> Ketuk <b>Spasi</b> / tombol <b>⬆ LOMPAT</b> hingga 3x untuk naik ke atas meja bilik lab atau lemari.<br><b>Perbaikan & Skor:</b> Selesaikan inferensi <i>Forward Chaining</i>, jawab Uji Pemahaman, lalu klik tombol perbaikan nyata. Raih <b>150 poin (15⭐)</b> untuk memperoleh Sertifikat Praktikum Digital!</p>`);
+const guide=()=>modal('Panduan',`<p style="line-height:1.7;margin-top:8px"><b>Gerak &amp; Lari:</b> W A S D / panah (atau joystick kiri di layar sentuh). Tahan <b>Shift</b> atau tekan <b>R / 🏃 Lari</b> untuk berlari lebih cepat!<br><b>Duduk &amp; Analisis di Kursi:</b> Dekati meja bilik mana saja lalu tekan <b>C</b> / tombol <b>🪑</b> untuk duduk di hadapan monitor, atau tekan <b>E</b> di meja misi untuk langsung duduk &amp; mulai menganalisis!<br><b>Geser Kotak Pertanyaan (Mobile &amp; Laptop):</b> Seret bilah <b>⋮⋮ Geser Kotak Pertanyaan</b> untuk memindahkannya agar komponen 3D tidak terhalang, atau tekan <b>▼ Lipat</b>!<br><b>Putar &amp; Zoom Kamera Bebas:</b> Saat duduk atau inspeksi, <b>seret layar/mouse</b> untuk memutar 360° melihat perangkat &amp; colokan kabel, gunakan <b>scroll mouse / cubit layar / tombol 🔍+ 🔍−</b>, dan <b>klik/ketuk 2x</b> objek untuk zoom dekat!<br><b>Lompat &amp; Naik Objek:</b> Ketuk <b>Spasi</b> / tombol <b>⬆ LOMPAT</b> hingga 3x untuk naik ke atas meja bilik lab atau lemari.<br><b>Perbaikan &amp; Skor:</b> Selesaikan inferensi <i>Forward Chaining</i>, jawab Uji Pemahaman, lalu klik tombol perbaikan nyata. Raih <b>150 poin (15⭐)</b> untuk memperoleh Sertifikat Praktikum Digital!</p>`);
 const kb=()=>modal('Basis Pengetahuan',M.map((m,i)=>`<div class="sec"><h3>Meja ${m.deskNo} · Misi ${i+1}: ${m.n}</h3>${m.r.map(r=>`<div class="ru" style="font-size:12px"><b>${r.id}</b> ${ruleTxt(m,r)}</div>`).join('')}</div>`).join(''));
 const sets=()=>{const locked=st==='consult'||st==='infer'||st==='result'||st==='done'||(st==='play'&&sitIdx>=0);modal('Pengaturan',`<div class="sec top"><span>Pemeran Aktif</span>${locked?`<span class="chip">${AV[S.av].ic} ${AV[S.av].n} (berdiri dulu untuk ganti)</span>`:`<button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} ${AV[S.av].n}</button>`}</div><div class="sec top"><span>Musik Game (BGM)</span><button id="set-bgm" class="b2" onclick="toggleBgm()">${S.bgm?'Aktif':'Mati'}</button></div><div class="sec top"><span>Efek Suara (SFX)</span><button id="set-snd" class="b2" onclick="toggleSnd()">${S.snd?'Aktif':'Mati'}</button></div><div class="sec top"><span>Mode Tampilan Kontrol</span><button id="set-ui" class="b2" onclick="setUiPref(uiPref==='auto'?'laptop':uiPref==='laptop'?'mobile':'auto')">${uiPref==='auto'?'Otomatis':uiPref==='laptop'?'Laptop':'Mobile'}</button></div><div class="sec"><button class="b2" onclick="if(confirm('Hapus semua progres?')){S.d={};save();location.reload()}">Reset progres</button></div>`)};
 
-function pickAv(id){S.av=id;save();buildPlayer();tone(760,.08,'triangle');const o=$('.mo');if(o){o.remove();avatarModal()}}
-function pickCol(v){S.avCol=v;save();buildPlayer();tone(680,.07,'sine');const o=$('.mo');if(o){o.remove();avatarModal()}}
-function avatarModal(){
- if(st==='consult'||st==='infer'||st==='result'||st==='done'||(st==='play'&&sitIdx>=0))return;
+function pickAv(id){
+ S.av=id;save();buildPlayer();
+ if(st==='chars'){
+  charPicked=true;
+  lineupState.forEach((o,i)=>{
+   if(i===id){o.vy=7.2;o.y=0;o.spin=6.28}
+  });
+  tone(820,.1,'triangle');setTimeout(()=>tone(1040,.14,'triangle'),90);
+  renderCharUi();
+ }else{
+  tone(760,.08,'triangle');
+  const o=$('.mo');if(o){o.remove();avatarModal()}
+ }
+}
+function pickCol(v){
+ S.avCol=v;save();buildPlayer();refreshLineupColors();
+ tone(680,.07,'sine');
+ if(st==='chars')renderCharUi();
+ else{const o=$('.mo');if(o){o.remove();avatarModal()}}
+}
+function resetCharLineup(){
+ charPicked=false;
+ lineupState.forEach((o,i)=>{o.y=0;o.vy=0;o.spin=0;o.scale=1;if(lineupGroups[i])lineupGroups[i].visible=true});
+ tone(560,.06);renderCharUi();
+}
+function renderCharUi(){
  const curAv=AV[S.av];
- modal('Pilih & Edit Pemeran',`
-  <p style="font-size:13px;opacity:.85;margin-top:6px">Pilih karakter teknisi yang akan kamu mainkan di Lab Komputer Universitas Yatsi Madani!</p>
-  <div class="grid">
-   ${AV.map(a=>`<div class="p card ${S.av===a.id?'cur':''}" onclick="pickAv(${a.id})"><div class="ic">${a.ic}</div><b>${a.n}</b><div style="font-size:12px;opacity:.8;margin-top:2px">${a.role}</div><div class="chip" style="margin-top:6px">${S.av===a.id?'✓ Dipilih':'Pilih'}</div></div>`).join('')}
+ show(`<div class="char-wrap">
+  <div class="char-top top">
+   <button class="b2 back" onclick="${charBack==='missions'?'missions()':charBack==='play'?'resumePlay()':'menu()'}" title="Kembali">←</button>
+   <span class="chip" style="background:#071326dd;border:1px solid #16BFFF88;padding:6px 12px;font-size:13px">${charPicked?`✨ ${curAv.ic} ${curAv.n} (${curAv.g}) Terpilih!`:'👥 Pilih 1 dari 5 Pemeran (2 L · 3 P)'}</span>
+   ${charPicked?`<button class="b2" style="padding:7px 12px;font-size:12px" onclick="resetCharLineup()">👥 Tampilkan 5 Pemeran</button>`:'<span></span>'}
   </div>
-  <div class="sec">
-   <h3>Edit Warna Kostum (${curAv.n})</h3>
-   <div class="swatches">
-    ${COLS.map(c=>`<button class="sw ${S.avCol===c.v?'cur':''}" onclick="pickCol(${c.v===null?'null':c.v})"><i class="dot" style="background:${c.hex}"></i>${c.n}</button>`).join('')}
+  <div class="p char-bot">
+   ${charPicked
+    ?`<div class="top"><div><h3 style="color:var(--y)">${curAv.ic} ${curAv.n} (${curAv.g})</h3><div style="font-size:12px;opacity:.85">${curAv.role} · Siap bertugas di Lab Komputer!</div></div><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game</button></div>`
+    :`<div style="font-size:13px;opacity:.9">Klik salah satu karakter di bawah (atau ketuk langsung pemeran 3D di layar) untuk memilih:</div>`
+   }
+   <div class="char-strip">
+    ${AV.map(a=>`<button class="char-item ${charPicked&&S.av===a.id?'cur':charPicked?'dim':''}" onclick="pickAv(${a.id})"><div class="ic">${a.ic}</div><b>${a.n} (${a.g})</b><small>${a.g==='L'?'Cowo':'Cewe'}</small></button>`).join('')}
    </div>
+   <div class="sec" style="margin-top:6px;padding:8px 10px">
+    <div style="font-size:12px;color:var(--y);font-weight:800">Warna Kostum (${curAv.n}):</div>
+    <div class="swatches" style="margin-top:5px">
+     ${COLS.map(c=>`<button class="sw ${S.avCol===c.v?'cur':''}" onclick="pickCol(${c.v===null?'null':c.v})"><i class="dot" style="background:${c.hex}"></i>${c.n}</button>`).join('')}
+    </div>
+   </div>
+   ${charPicked?'':`<div class="row" style="margin-top:10px"><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game (${curAv.n})</button></div>`}
   </div>
-  <div class="row" style="margin-top:12px"><button class="b" onclick="this.closest('.mo').remove();${st==='menu'?'menu()':st==='missions'?'missions()':''}">✓ Gunakan Pemeran Ini</button></div>
- `);
+ </div>`);
+}
+function avatarModal(from){
+ if(st==='consult'||st==='infer'||st==='result'||st==='done'||(st==='play'&&sitIdx>=0))return;
+ charBack=from||(st==='missions'?'missions':st==='play'?'play':'menu');
+ st='chars';
+ resetCharLineup();
 }
 
 function menu(){st='menu';const a=AV[S.av];show(`<div class="menu-wrap"><div class="menu"><div class="logo">DEVICE<br>DOCTOR</div><div class="tag">Lab Komputer · Universitas Yatsi Madani</div><div class="menu-btns"><button class="b" onclick="unlockAudio();missions()">▶ Mulai Game</button><button class="b2" onclick="avatarModal()">${a.ic} Pemeran: ${a.n}</button><button class="b2" onclick="guide()">📖 Panduan</button><button class="b2" onclick="kb()">🗄️ Basis Pengetahuan</button><button class="b2" onclick="sets()">⚙️ Pengaturan</button><button class="b2" onclick="modal('Keluar','<p style=margin:10px>Terima kasih sudah bermain. Progres tersimpan otomatis; tutup tab untuk keluar.</p>')">⏻ Keluar</button></div></div></div>`)}
@@ -364,25 +424,37 @@ function pickScenario(i){
 
 function renderPlayHud(){
  const m=M[cur];
- show(`<div id="hud-top"><div class="hud-left"><div class="p hud">Misi ${cur+1} (Meja ${m.deskNo}): ${m.n}</div><div class="hud-btns"><button id="bgm-btn" class="b2 icon-btn ${S.bgm?'':'off'}" onclick="toggleBgm()" title="${S.bgm?'Musik: Aktif':'Musik: Mati'}">🎵</button><button id="snd-btn" class="b2 icon-btn ${S.snd?'':'off'}" onclick="toggleSnd()" title="${S.snd?'Suara: Aktif':'Suara: Mati'}">${S.snd?'🔊':'🔇'}</button><button class="b2 icon-btn" onclick="inv()" title="Inventaris">🎒</button><button id="hud-sit" class="b2 icon-btn" onclick="sitToggle()" title="Duduk / Berdiri (C)">🪑</button><button id="hud-av" class="b2 icon-btn" onclick="avatarModal()" title="Ganti Pemeran">${AV[S.av].ic}</button><button class="b2 icon-btn" onclick="pause()" title="Jeda">⏸</button></div></div><div class="p obj"><b style="color:var(--y)">Tujuan Misi</b><br>Pergi ke <b>Meja ${m.deskNo}</b> (${m.dev} bermasalah, lingkar kuning), lalu tekan <b>E</b> untuk duduk &amp; analisis.</div></div><div class="p leg"><i>WASD</i>Bergerak<br><i>Spasi</i>Lompat (3x)<br><i>C</i>Duduk/Berdiri<br><i>E</i>Duduk &amp; Analisis<br><i>Tab</i>Inventaris<br><i>Esc</i>Menu</div><div id="pr" onclick="prClick()"></div><div id="joy"><div id="kn"></div></div><div id="act-pad"><button id="jb" onclick="jump()" aria-label="Lompat"><span>⬆</span>LOMPAT</button><button id="sb" onclick="sitToggle()" aria-label="Duduk atau Berdiri"><span>🪑</span><small>DUDUK</small></button><button id="eb" onclick="act()" aria-label="Periksa">E<small>ANALISIS</small></button></div>`);
- bindJoy();updateSitBtn();
+ show(`<div id="hud-top"><div class="hud-left"><div class="p hud">Misi ${cur+1} (Meja ${m.deskNo}): ${m.n}</div><div class="hud-btns"><button id="bgm-btn" class="b2 icon-btn ${S.bgm?'':'off'}" onclick="toggleBgm()" title="${S.bgm?'Musik: Aktif':'Musik: Mati'}">🎵</button><button id="snd-btn" class="b2 icon-btn ${S.snd?'':'off'}" onclick="toggleSnd()" title="${S.snd?'Suara: Aktif':'Suara: Mati'}">${S.snd?'🔊':'🔇'}</button><button class="b2 icon-btn" onclick="inv()" title="Inventaris">🎒</button><button id="hud-run" class="b2 icon-btn ${sprintOn?'on':''}" onclick="toggleSprint()" title="Mode Lari (Shift / R)">🏃</button><button id="hud-sit" class="b2 icon-btn" onclick="sitToggle()" title="Duduk / Berdiri (C)">🪑</button><button id="hud-av" class="b2 icon-btn" onclick="avatarModal('play')" title="Ganti Pemeran">${AV[S.av].ic}</button><button class="b2 icon-btn" onclick="pause()" title="Jeda">⏸</button></div></div><div class="p obj"><b style="color:var(--y)">Tujuan Misi</b><br>Pergi ke <b>Meja ${m.deskNo}</b> (${m.dev} bermasalah, lingkar kuning), lalu tekan <b>E</b> untuk duduk &amp; analisis.</div></div><div class="p leg"><i>WASD</i>Bergerak<br><i>Shift / R</i>Lari<br><i>Spasi</i>Lompat (3x)<br><i>C</i>Duduk/Berdiri<br><i>E</i>Duduk &amp; Analisis<br><i>Tab</i>Inventaris<br><i>Esc</i>Menu</div><div id="pr" onclick="prClick()"></div><div id="joy"><div id="kn"></div></div><div id="act-pad"><button id="rb" class="${sprintOn?'on':''}" onclick="toggleSprint()" aria-label="Mode Lari"><span>🏃</span><small>LARI</small></button><button id="jb" onclick="jump()" aria-label="Lompat"><span>⬆</span>LOMPAT</button><button id="sb" onclick="sitToggle()" aria-label="Duduk atau Berdiri"><span>🪑</span><small>DUDUK</small></button><button id="eb" onclick="act()" aria-label="Periksa">E<small>ANALISIS</small></button></div>`);
+ bindJoy();updateSitBtn();updateRunBtn();
 }
 function play(i){
- cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';mouseFlip=false;sitIdx=-1;lastPos=null;focusOff={x:0,y:0,z:0};playZoom=1;camDist=2.45;sc={f:10,r:0,c:0};A=null;
+ cur=i;st='play';facts={};qi=0;mistakes=0;repaired=false;warnTxt='';mouseFlip=false;sitIdx=-1;lastPos=null;focusOff={x:0,y:0,z:0};dockPos={x:null,y:null};dockMin=false;playZoom=1;camDist=2.45;sc={f:10,r:0,c:0};A=null;
  curCase=pickScenario(i);
  updateAllStations();
  P.position.set(0,0,4.5);py=0;vy=0;onG=true;jumps=0;yaw=0;pitch=.35;
  unlockAudio();
  renderPlayHud();
 }
-function pause(){if(st!=='play')return;modal('Jeda',`<div class="grid"><button class="b" onclick="this.closest('.mo').remove()">Lanjutkan</button>${sitIdx<0?`<button class="b2" onclick="this.closest('.mo').remove();avatarModal()">${AV[S.av].ic} Ganti Pemeran</button>`:''}<button class="b2" onclick="this.closest('.mo').remove();sets()">⚙️ Pengaturan</button><button class="b2" onclick="missions()">Menu Misi</button><button class="b2" onclick="menu()">Menu Utama</button></div>`)}
+function pause(){if(st!=='play')return;modal('Jeda',`<div class="grid"><button class="b" onclick="this.closest('.mo').remove()">Lanjutkan</button><button class="b2" onclick="this.closest('.mo').remove();toggleSprint()">🏃 Lari: ${sprintOn?'Aktif':'Mati'}</button>${sitIdx<0?`<button class="b2" onclick="this.closest('.mo').remove();avatarModal('play')">${AV[S.av].ic} Ganti Pemeran</button>`:''}<button class="b2" onclick="this.closest('.mo').remove();sets()">⚙️ Pengaturan</button><button class="b2" onclick="missions()">Menu Misi</button><button class="b2" onclick="menu()">Menu Utama</button></div>`)}
 function inv(){if(st!=='play')return;const m=M[cur];modal('Inventaris',`<div class="sec"><h3>Fakta terkumpul</h3>${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')||'Belum ada fakta.'}</div><div class="sec">Total skor: ${total()}/150 · ⭐ ${stars()}/15</div>`)}
+function updateRunBtn(){
+ const hr=$('#hud-run'),rb=$('#rb');
+ if(hr)hr.classList.toggle('on',sprintOn);
+ if(rb){rb.classList.toggle('on',sprintOn);rb.innerHTML=sprintOn?'<span>⚡</span><small>LARI ON</small>':'<span>🏃</span><small>LARI</small>'}
+}
+function toggleSprint(){
+ if(st!=='play'||document.querySelector('.mo'))return;
+ sprintOn=!sprintOn;tone(sprintOn?820:420,.06,'triangle');
+ updateRunBtn();
+}
 function updateSitBtn(){
- const sb=$('#sb'),hs=$('#hud-sit'),ha=$('#hud-av'),jb=$('#jb'),s=sitIdx>=0;
+ const sb=$('#sb'),hs=$('#hud-sit'),ha=$('#hud-av'),jb=$('#jb'),rb=$('#rb'),hr=$('#hud-run'),s=sitIdx>=0;
  if(sb){sb.classList.toggle('on',s);sb.innerHTML=s?'<span>🧍</span><small>BERDIRI</small>':'<span>🪑</span><small>DUDUK</small>'}
  if(hs)hs.classList.toggle('on',s);
  if(ha){ha.disabled=s;ha.style.opacity=s?.4:1;ha.title=s?'Berdiri dulu untuk ganti pemeran':'Ganti Pemeran'}
  if(jb){jb.disabled=s;jb.style.opacity=s?.35:1}
+ if(rb){rb.disabled=s;rb.style.opacity=s?.35:1}
+ if(hr){hr.disabled=s;hr.style.opacity=s?.4:1}
 }
 function standUp(){
  if(sitIdx<0)return;
@@ -431,7 +503,7 @@ function toggleMouseFlip(){
 function setCamView(v,silent=0){
  camView=v;focusOff={x:0,y:0,z:0};
  if(v===0){yaw=.68;pitch=.28;camDist=2.45}
- else if(v===1){yaw=1.95;pitch=.24;camDist=2.2}
+ else if(v===1){yaw=-.52;pitch=.62;camDist=1.75;focusOff={x:-.1,y:-.04,z:-.08}}
  else{yaw=0;pitch=.06;camDist=.75}
  if(!silent){tone(620,.05);ask()}
 }
@@ -439,6 +511,35 @@ function zoomBy(d){
  if(st==='play'&&sitIdx<0)playZoom=Math.max(.55,Math.min(1.6,playZoom+d*.35));
  else camDist=Math.max(.65,Math.min(5.2,camDist+d));
 }
+function bindDockDrag(){
+ const dock=$('.consult-dock'),bar=$('#dock-drag');
+ if(!dock||!bar)return;
+ if(dockPos.x!==null){
+  dock.classList.add('dragged');
+  const maxX=Math.max(8,innerWidth-dock.offsetWidth-8),maxY=Math.max(8,innerHeight-dock.offsetHeight-8);
+  dockPos.x=Math.max(8,Math.min(maxX,dockPos.x));dockPos.y=Math.max(8,Math.min(maxY,dockPos.y));
+  dock.style.left=dockPos.x+'px';dock.style.top=dockPos.y+'px';
+ }
+ let drag=null;
+ bar.onpointerdown=e=>{
+  if(e.target.closest('button'))return;
+  e.stopPropagation();
+  const r=dock.getBoundingClientRect();
+  dock.classList.add('dragged');
+  dock.style.left=r.left+'px';dock.style.top=r.top+'px';
+  drag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};
+  bar.setPointerCapture(e.pointerId);
+ };
+ bar.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const maxX=Math.max(8,innerWidth-dock.offsetWidth-8),maxY=Math.max(8,innerHeight-dock.offsetHeight-8);
+  dockPos.x=Math.max(8,Math.min(maxX,e.clientX-drag.dx));
+  dockPos.y=Math.max(8,Math.min(maxY,e.clientY-drag.dy));
+  dock.style.left=dockPos.x+'px';dock.style.top=dockPos.y+'px';
+ };
+ bar.onpointerup=bar.onpointercancel=e=>{if(drag&&e.pointerId===drag.id)drag=null};
+}
+function resetDock(){dockPos={x:null,y:null};dockMin=false;ask()}
 function ask(){
  st='consult';const m=M[cur],q=m.q[qi];
  const views=['🪑 Duduk & Monitor','🔌 Kabel/Belakang','🔍 Fokus Layar'];
@@ -452,16 +553,25 @@ function ask(){
    <span class="chip" style="background:#071326dd;border:1px solid #16BFFF66">Meja ${m.deskNo} · ${qi+1}/${m.q.length}</span>
   </div>
   <div class="p consult-dock">
+   <div id="dock-drag" class="dock-drag">
+    <span>⋮⋮ Geser Kotak Pertanyaan</span>
+    <span class="dock-acts">
+     ${dockPos.x!==null?`<button class="cam-pill" style="padding:2px 8px;font-size:11px" onclick="resetDock()">↺ Reset</button>`:''}
+     <button class="cam-pill" style="padding:2px 8px;font-size:11px" onclick="dockMin=!dockMin;ask()">${dockMin?'▲ Buka':'▼ Lipat'}</button>
+    </span>
+   </div>
+   ${dockMin?`<div style="font-size:13px;font-weight:800">${m.ic} ${q[2]}</div>`:`
    <div class="bar" style="margin-bottom:8px"><i style="width:${qi/m.q.length*100}%"></i></div>
    <div class="row" style="align-items:center;text-align:left;gap:8px">
     <div class="robot">🤖</div>
-    <div class="bub">${cur===2?'Gunakan <b>🔄 Balik Mouse</b> untuk melihat sensor di bawah mouse, periksa kebersihan alas, &amp; putar/zoom layar lalu jawab sesuai analisismu!':'Seret layar/kursor untuk putar 360°, klik 2x objek untuk fokus, &amp; scroll / cubit / <b>🔍+ 🔍−</b> untuk zoom Meja '+m.deskNo+', lalu jawab sesuai analisismu!'}</div>
+    <div class="bub">${cur===2?'Gunakan <b>🔄 Balik Mouse</b> untuk melihat sensor di bawah mouse, periksa alas meja, &amp; geser kotak ini bila menutupi komponen!':'Seret layar untuk putar 360°, klik 2x objek, scroll/cubit zoom, &amp; geser kotak ini agar komponen di Meja '+m.deskNo+' terlihat jelas!'}</div>
    </div>
    <div class="qn">${m.ic} ${q[2]}</div>
    <div class="row"><button class="yes" onclick="ans(1)">✓ Ya</button><button class="no" onclick="ans(0)">✕ Tidak</button></div>
-   <div class="sec" style="margin-top:8px;padding:7px 10px;font-size:12px">Memori kerja: ${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')||'<span style="opacity:.6">kosong</span>'}</div>
+   <div class="sec" style="margin-top:8px;padding:7px 10px;font-size:12px">Memori kerja: ${Object.entries(facts).map(([k,v])=>`<span class="chip">${v?'✓':'✕'} ${lab(m,k)}</span>`).join('')||'<span style="opacity:.6">kosong</span>'}</div>`}
   </div>
  </div>`);
+ bindDockDrag();
 }
 function cback(){if(qi>0){qi--;delete facts[M[cur].q[qi][0]];ask()}else{resumePlay()}}
 function ans(v){
@@ -628,6 +738,46 @@ function makeScreenTex(){
 const glassMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,transparent:true,opacity:.28,roughness:.1});
 const ledMat=c=>new THREE.MeshBasicMaterial({color:c});
 
+/* Helper label papan port/soket kecil */
+function makePortPlate(txt,bg='#0f172a',fg='#42D7FF'){
+ const c=document.createElement('canvas');c.width=160;c.height=52;const g=c.getContext('2d');
+ g.fillStyle=bg;g.fillRect(0,0,160,52);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(2,2,156,48);
+ g.fillStyle=fg;g.font='800 24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,80,27);
+ return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)});
+}
+/* Helper kabel 3D bersegmen + kepala konektor (plug) agar jelas colok ke mana */
+function segBetween(group,p1,p2,rad,col){
+ const v1=new THREE.Vector3(...p1),v2=new THREE.Vector3(...p2),d=v2.clone().sub(v1),len=d.length();
+ const m=bx(0,0,0,col,0,0,0,group,new THREE.CylinderGeometry(rad,rad,len,8));
+ m.position.copy(v1).addScaledVector(d,.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());
+ return m;
+}
+function buildRoutedCable(parent,pts,rad,col,plugType){
+ const grp=new THREE.Group();parent.add(grp);
+ for(let k=0;k<pts.length-1;k++)segBetween(grp,pts[k],pts[k+1],rad,col);
+ const end=pts[pts.length-1],prev=pts[pts.length-2];
+ const dir=new THREE.Vector3(...end).sub(new THREE.Vector3(...prev)).normalize();
+ const plug=new THREE.Group();plug.position.set(...end);
+ plug.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);
+ grp.add(plug);
+ if(plugType==='hdmi'){
+  bx(.085,.04,.09,0x1e293b,0,0,-.02,plug);
+  bx(.065,.022,.05,0xfbbf24,0,0,.045,plug);
+ }else if(plugType==='audio'){
+  bx(0,0,0,0x16a34a,0,0,-.02,plug,new THREE.CylinderGeometry(.026,.026,.07,10)).rotation.x=Math.PI/2;
+  bx(0,0,0,0xe2e8f0,0,0,.045,plug,new THREE.CylinderGeometry(.009,.009,.06,8)).rotation.x=Math.PI/2;
+ }else if(plugType==='power'){
+  bx(.075,.055,.07,0x111827,0,0,-.02,plug);
+  bx(.012,.012,.04,0xe2e8f0,-.016,0,.035,plug);
+  bx(.012,.012,.04,0xe2e8f0,.016,0,.035,plug);
+ }else{
+  bx(.06,.032,.07,0x1d4ed8,0,0,-.02,plug);
+  bx(.044,.018,.045,0xe2e8f0,0,0,.04,plug);
+ }
+ return grp;
+}
+
 function mkStation(i,x,z){
  /* Bilik kubikel kayu krem + sekat akrilik + nomor kuning + UPS + kursi */
  bx(2.4,.08,1.2,0xd9b382,x,.88,z);
@@ -656,7 +806,22 @@ function mkStation(i,x,z){
  bx(.1,.28,.08,0x334155,monX,.16,monZ-.04,g);bx(.42,.04,.24,0x334155,monX,.02,monZ-.02,g);
  const monLed=bx(.04,.03,.02,0x35db8b,monX+.36,.33,monZ+.03,g,null,ledMat(0x35db8b));
 
- /* Keyboard & Mouse standar di meja (fokus berbeda sesuai misi) */
+ /* Terminal Port I/O PC yang jelas di kiri belakang meja + Stopkontak AC di kanan belakang */
+ bx(.32,.18,.18,0x0f172a,-.86,.09,-.34,g);
+ const ioPlate=new THREE.Mesh(new THREE.PlaneGeometry(.30,.10),makePortPlate(i===3?'HDMI GPU':i===4?'AUDIO 3.5':i===1?'USB PORT 1':'USB CPU','#0b1d36',i===3?'#fbbf24':i===4?'#35db8b':'#42D7FF'));
+ ioPlate.position.set(-.86,.21,-.34);ioPlate.rotation.x=-.45;g.add(ioPlate);
+ bx(.07,.04,.04,i===3?0xfbbf24:i===4?0x22c55e:0x16bfff,-.86,.10,-.24,g);
+ if(i===1){bx(.07,.04,.04,0x35db8b,-.74,.10,-.24,g)}
+
+ /* Stopkontak / Terminal Daya AC (untuk Printer / Monitor / Speaker) */
+ if(i===0||i===3||i===4){
+  bx(.26,.10,.16,0x1e293b,.92,.05,-.34,g);
+  const acPlate=new THREE.Mesh(new THREE.PlaneGeometry(.24,.09),makePortPlate('POWER AC','#1e1b2e','#FFD447'));
+  acPlate.position.set(.92,.14,-.34);acPlate.rotation.x=-.45;g.add(acPlate);
+  bx(.06,.05,.05,0xfbbf24,.92,.06,-.25,g);
+ }
+
+ /* Keyboard & Mouse standar di meja */
  const kbObj=new THREE.Group();kbObj.position.set(i===1?0:-.35,.02,.22);g.add(kbObj);
  bx(.74,.04,.26,0x1e293b,0,0,0,kbObj);
  for(let a=0;a<3;a++)for(let b=0;b<10;b++)bx(.05,.02,.05,0xdbeafe,-.31+b*.068,.03,-.07+a*.07,kbObj);
@@ -674,24 +839,46 @@ function mkStation(i,x,z){
  const msSen=bx(.04,.014,.05,0xff2d20,0,-.033,.01,msObj,null,ledMat(0xff2d20));
  const msHalo=bx(0,0,0,0xff6b6b,0,-.032,.01,msObj,new THREE.CylinderGeometry(.044,.044,.006,16),ledMat(0xff5b64));
 
- /* Kabel visual (terhubung ke CPU/UPS vs terlepas) + Perangkat Fokus Misi */
- const usbCable=bx(.045,.045,.52,0x16bfff,0,.04,-.12,g);
- const powCable=bx(.045,.72,.045,0x334155,.86,-.38,-.02,g);
+ /* Kabel Terpasang vs Kabel Terlepas (terlihat jelas tujuan colokannya!) */
  const powLed=bx(.06,.05,.05,0x35db8b,.55,.28,.22,g,null,ledMat(0x35db8b));
  const gpuLed=bx(.06,.06,.04,0x35db8b,-.82,-.60,.28,g,null,ledMat(0x35db8b));
+ let dataIn=null,dataOut=null,powIn=null,powOut=null;
 
  if(i===0){/* Printer di kanan meja 01 */
   bx(.64,.3,.46,0xe2e8f0,.56,.15,.02,g);bx(.48,.04,.3,0x334155,.56,.32,-.04,g);bx(.44,.02,.22,0xffffff,.56,.03,.32,g);
   powLed.position.set(.78,.24,.26);
- }else if(i===4){/* Speaker di kanan meja 05 */
+  dataIn=buildRoutedCable(g,[[.30,.12,-.18],[.08,.05,-.38],[-.55,.05,-.36],[-.86,.10,-.24]],.018,0x16bfff,'usb');
+  dataOut=buildRoutedCable(g,[[.30,.12,-.18],[.20,.05,-.02],[.15,.04,.16]],.018,0xff5b64,'usb');
+  powIn=buildRoutedCable(g,[[.84,.12,-.18],[.92,.14,-.30],[.92,.06,-.25]],.020,0x1f2937,'power');
+  powOut=buildRoutedCable(g,[[.84,.12,-.18],[.98,.12,.05],[1.0,.05,.24]],.020,0xff5b64,'power');
+ }else if(i===1){/* Keyboard fokus di tengah meja 02 */
+  powLed.visible=false;
+  dataIn=buildRoutedCable(g,[[0,.03,.08],[-.22,.04,-.18],[-.66,.06,-.26],[-.86,.10,-.24]],.016,0x16bfff,'usb');
+  dataOut=buildRoutedCable(g,[[0,.03,.08],[-.25,.04,-.06],[-.55,.04,.08]],.016,0xff5b64,'usb');
+ }else if(i===2){/* Mouse fokus di meja 03 */
+  powLed.visible=false;
+  dataIn=buildRoutedCable(g,[[mx,.03,.08],[.05,.04,-.18],[-.58,.06,-.32],[-.86,.10,-.24]],.015,0x16bfff,'usb');
+  dataOut=buildRoutedCable(g,[[mx,.03,.08],[.04,.04,-.02],[-.28,.04,.12]],.015,0xff5b64,'usb');
+ }else if(i===3){/* Monitor fokus di tengah meja 04 (HDMI + Power AC) */
+  powLed.visible=false;
+  bx(.16,.09,.04,0xfbbf24,monX-.12,.38,monZ-.04,g);
+  const monHdmiTag=new THREE.Mesh(new THREE.PlaneGeometry(.24,.08),makePortPlate('HDMI','#111827','#fbbf24'));
+  monHdmiTag.position.set(monX-.12,.45,monZ+.03);g.add(monHdmiTag);
+  dataIn=buildRoutedCable(g,[[monX-.12,.38,monZ-.04],[-.45,.20,-.36],[-.74,.14,-.34],[-.86,.10,-.24]],.021,0x16bfff,'hdmi');
+  dataOut=buildRoutedCable(g,[[monX-.12,.38,monZ-.04],[-.45,.18,-.10],[-.52,.05,.18]],.021,0xff5b64,'hdmi');
+  powIn=buildRoutedCable(g,[[monX+.18,.38,monZ-.04],[.45,.18,-.36],[.85,.12,-.32],[.92,.06,-.25]],.019,0x1f2937,'power');
+  powOut=buildRoutedCable(g,[[monX+.18,.38,monZ-.04],[.55,.16,-.06],[.68,.05,.24]],.019,0xff5b64,'power');
+ }else if(i===4){/* Speaker di kanan meja 05 (Audio 3.5mm + Power AC) */
   bx(.26,.48,.26,0x1e293b,.46,.24,-.06,g);bx(.26,.48,.26,0x1e293b,.84,.24,-.06,g);
   [.46,.84].forEach(sx=>{bx(0,0,0,0x42d7ff,sx,.15,.08,g,new THREE.CylinderGeometry(.08,.08,.03,14)).rotation.x=Math.PI/2;bx(0,0,0,0x111827,sx,.36,.08,g,new THREE.CylinderGeometry(.045,.045,.03,14)).rotation.x=Math.PI/2});
   powLed.position.set(.46,.42,.085);
- }else{
-  powLed.visible=false;
+  dataIn=buildRoutedCable(g,[[.35,.12,-.08],[.08,.05,-.38],[-.55,.06,-.36],[-.86,.10,-.24]],.017,0x22c55e,'audio');
+  dataOut=buildRoutedCable(g,[[.35,.12,-.08],[.20,.05,.04],[.14,.04,.22]],.017,0xff5b64,'audio');
+  powIn=buildRoutedCable(g,[[.84,.12,-.18],[.92,.14,-.30],[.92,.06,-.25]],.019,0x1f2937,'power');
+  powOut=buildRoutedCable(g,[[.84,.12,-.18],[.98,.12,.05],[1.0,.05,.24]],.019,0xff5b64,'power');
  }
 
- DV[i]={g,x,z,scr,monLed,kbLed,pad,dirt,msObj,msSen,msHalo,usbCable,powCable,powLed,gpuLed,cpuLed};
+ DV[i]={g,x,z,scr,monLed,kbLed,pad,dirt,msObj,msSen,msHalo,dataIn,dataOut,powIn,powOut,powLed,gpuLed,cpuLed};
 }
 [-6,-3,0,3,6].forEach((x,i)=>mkStation(i,x,-5.5));
 const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.05,8,44),new THREE.MeshBasicMaterial({color:0xffd447}));ring.rotation.x=Math.PI/2;sc3.add(ring);
@@ -752,46 +939,29 @@ function applyStationVisual(i,f){
  const d=DV[i];if(!d)return;
  drawScreen(d,i,f);
  const okCol=0x35db8b,offCol=0x222933,warnCol=0xff5b64;
+ const setC=(inC,outC,on)=>{if(inC)inC.visible=!!on;if(outC)outC.visible=!on};
  if(i===0){
   d.powLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
-  d.powCable.position.set(f.pw?.82:.68,f.pw?-.38:-.26,f.pw?.06:.35);
-  d.powCable.rotation.x=f.pw?0:.5;
-  d.usbCable.material.color.setHex(f.usb?0x16bfff:warnCol);
-  d.usbCable.position.set(f.usb?.18:.52,f.usb?.04:.04,f.usb?-.16:.24);
-  d.usbCable.rotation.y=f.usb?Math.PI/2:.45;
+  setC(d.powIn,d.powOut,f.pw);
+  setC(d.dataIn,d.dataOut,f.usb);
  }else if(i===1){
-  d.powCable.visible=false;
   d.kbLed.material.color.setHex(f.led?okCol:offCol);
-  d.usbCable.material.color.setHex(f.cab?0x16bfff:warnCol);
-  d.usbCable.position.set(f.cab?-.45:-.42,f.cab?.04:.04,f.cab?-.06:.26);
-  d.usbCable.rotation.y=f.cab?0:.55;
+  setC(d.dataIn,d.dataOut,f.cab);
  }else if(i===2){
-  d.powCable.visible=false;
   d.msSen.material.color.setHex(f.sen?0xff2d20:offCol);
   d.msHalo.visible=!!f.sen;
   d.pad.visible=!!f.sur;
   d.dirt.visible=!f.sur;
-  d.usbCable.material.color.setHex(f.con?0x16bfff:warnCol);
-  d.usbCable.position.set(f.con?-.12:.34,f.con?.04:.04,f.con?-.04:.28);
-  d.usbCable.rotation.y=f.con?.4:-.5;
+  setC(d.dataIn,d.dataOut,f.con);
  }else if(i===3){
   d.monLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
-  d.powCable.position.set(f.pw?.76:.52,f.pw?-.38:-.24,f.pw?0:.35);
-  d.powCable.rotation.x=f.pw?0:.5;
-  d.usbCable.material.color.setHex(f.cb?0x16bfff:warnCol);
-  d.usbCable.position.set(f.cb?-.36:.25,f.cb?.06:.04,f.cb?-.22:.22);
-  d.usbCable.rotation.y=f.cb?.35:.65;
+  setC(d.powIn,d.powOut,f.pw);
+  setC(d.dataIn,d.dataOut,f.cb);
   d.gpuLed.material.color.setHex(f.gpu?okCol:warnCol);
  }else if(i===4){
   d.powLed.material.color.setHex(f.pw?okCol:offCol);
-  d.powCable.material.color.setHex(f.pw?0x334155:warnCol);
-  d.powCable.position.set(f.pw?.82:.62,f.pw?-.38:-.24,f.pw?.04:.35);
-  d.powCable.rotation.x=f.pw?0:.5;
-  d.usbCable.material.color.setHex(f.cb?0x35db8b:warnCol);
-  d.usbCable.position.set(f.cb?.18:.52,f.cb?.04:.04,f.cb?-.16:.26);
-  d.usbCable.rotation.y=f.cb?Math.PI/2:.55;
+  setC(d.powIn,d.powOut,f.pw);
+  setC(d.dataIn,d.dataOut,f.cb);
  }
 }
 
@@ -803,47 +973,82 @@ function updateAllStations(){
 }
 updateAllStations();
 
-/* pemain 3D dinamis */
-const P=new THREE.Group(),legs=[],arms=[];sc3.add(P);
-function buildPlayer(){
- while(P.children.length)P.remove(P.children[0]);
- legs.length=0;arms.length=0;
- const a=AV[S.av]||AV[0],suit=S.avCol!==null&&S.avCol!==undefined?S.avCol:a.suit;
- bx(.5,.6,.3,suit,0,.95,0,P);
- bx(.54,.18,.34,a.trim,0,.8,0,P);
- if(a.style==='robot'){
-  bx(.44,.42,.42,a.skin,0,1.46,0,P);
-  const eye=new THREE.Mesh(new THREE.BoxGeometry(.34,.1,.04),new THREE.MeshBasicMaterial({color:a.acc}));
-  eye.position.set(0,1.48,.21);P.add(eye);
-  bx(.05,.2,.05,a.trim,0,1.76,0,P);
-  const tip=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0xffd447}));
-  tip.position.set(0,1.88,0);P.add(tip);
- }else{
-  bx(0,0,0,a.skin,0,1.45,0,P,new THREE.SphereGeometry(.25,16,12));
-  bx(.52,.2,.5,a.hair,0,1.62,-.03,P);
-  if(a.style==='headset'){
-   const hp=bx(0,0,0,a.acc,0,1.5,0,P,new THREE.TorusGeometry(.27,.04,8,20));hp.rotation.y=Math.PI/2;
-  }else if(a.style==='visor'){
-   bx(.46,.32,.26,a.hair,0,1.46,-.12,P);
-   const vis=new THREE.Mesh(new THREE.BoxGeometry(.44,.1,.14),new THREE.MeshBasicMaterial({color:a.acc}));
-   vis.position.set(0,1.48,.18);P.add(vis);
-  }else if(a.style==='cap'){
-   bx(.54,.12,.54,a.acc,0,1.66,-.02,P);
-   bx(.46,.05,.24,a.acc,0,1.6,.28,P);
-  }else if(a.style==='glasses'){
-   bx(.16,.1,.05,a.acc,-.11,1.47,.23,P);
-   bx(.16,.1,.05,a.acc,.11,1.47,.23,P);
-   bx(.1,.03,.04,a.acc,0,1.48,.23,P);
-  }
+/* pemain 3D unik per gender (2 L: Rizki & Zaky, 3 P: Suci, Silda, Dwi) */
+function buildActor(grp,a,colOverride){
+ while(grp.children.length)grp.remove(grp.children[0]);
+ const lg=[],ar=[];
+ const suit=colOverride!==null&&colOverride!==undefined?colOverride:a.suit;
+ const isF=a.g==='P';
+ const tw=isF?.44:.54,th=isF?.54:.60,td=isF?.26:.30;
+ bx(tw,th,td,suit,0,.95,0,grp);
+ bx(tw+.04,.14,td+.04,a.trim,0,.78,0,grp);
+ if(isF){/* Rok/tunik A-line lembut untuk pemeran perempuan */
+  bx(.50,.18,.32,suit,0,.66,0,grp);
  }
- [-.14,.14].forEach(x=>{
-  const l=bx(.18,.6,.2,0x1f2a44,x,.3,0,P);l.geometry.translate(0,-.3,0);l.position.y=.6;legs.push(l);
-  const ar=bx(.14,.5,.16,suit,x>0?.36:-.36,.95,0,P);ar.geometry.translate(0,-.22,0);ar.position.y=1.18;arms.push(ar);
+ /* Kepala + mata agar ekspresif */
+ bx(0,0,0,a.skin,0,1.44,0,grp,new THREE.SphereGeometry(isF?.23:.25,16,12));
+ bx(.04,.04,.03,0x111827,-.08,1.46,.22,grp);
+ bx(.04,.04,.03,0x111827,.08,1.46,.22,grp);
+ if(a.style==='rizki'){/* L1: Rambut cepak spiky + headset neon */
+  bx(.50,.16,.48,a.hair,0,1.62,-.02,grp);
+  bx(.26,.10,.30,a.hair,0,1.72,.02,grp);
+  const hp=bx(0,0,0,a.acc,0,1.48,0,grp,new THREE.TorusGeometry(.26,.04,8,20));hp.rotation.y=Math.PI/2;
+  bx(.06,.12,.06,a.acc,-.26,1.46,0,grp);bx(.06,.12,.06,a.acc,.26,1.46,0,grp);
+ }else if(a.style==='zaky'){/* L2: Hoodie kerah + topi sporty berlidah */
+  bx(.50,.15,.48,a.hair,0,1.60,-.04,grp);
+  bx(.54,.12,.54,a.acc,0,1.66,-.02,grp);
+  bx(.46,.045,.25,a.acc,0,1.60,.28,grp);
+  bx(.16,.06,.34,a.trim,0,1.22,-.04,grp);
+ }else if(a.style==='suci'){/* P1: Hijab/kerudung rapi + pin emas */
+  bx(.52,.44,.48,a.hair,0,1.48,-.04,grp);
+  bx(.48,.22,.32,a.hair,0,1.22,.02,grp);
+  bx(.06,.06,.04,a.acc,.12,1.26,.18,grp);
+ }else if(a.style==='silda'){/* P2: Rambut panjang + kuncir kuda + visor cyber */
+  bx(.48,.22,.46,a.hair,0,1.58,-.04,grp);
+  bx(.44,.34,.20,a.hair,0,1.38,-.16,grp);
+  bx(.14,.34,.14,a.hair,0,1.42,-.32,grp);
+  const vis=new THREE.Mesh(new THREE.BoxGeometry(.42,.08,.12),new THREE.MeshBasicMaterial({color:a.acc}));
+  vis.position.set(0,1.48,.18);grp.add(vis);
+ }else if(a.style==='dwi'){/* P3: Rambut bob + cepol kembar + kacamata emas */
+  bx(.50,.28,.44,a.hair,0,1.54,-.05,grp);
+  bx(.14,.14,.14,a.hair,-.22,1.68,-.08,grp);
+  bx(.14,.14,.14,a.hair,.22,1.68,-.08,grp);
+  bx(.15,.09,.04,a.acc,-.10,1.46,.22,grp);
+  bx(.15,.09,.04,a.acc,.10,1.46,.22,grp);
+  bx(.08,.03,.04,a.acc,0,1.47,.22,grp);
+ }
+ const legC=isF?0x273549:0x1e293b,legW=isF?.15:.18,armW=isF?.12:.14,armX=isF?.30:.36;
+ [-.13,.13].forEach(lx=>{
+  const l=bx(legW,.60,.18,legC,lx,.3,0,grp);l.geometry.translate(0,-.3,0);l.position.y=.6;lg.push(l);
+  const ar=bx(armW,.48,.15,suit,lx>0?armX:-armX,.95,0,grp);ar.geometry.translate(0,-.21,0);ar.position.y=1.16;ar.push(ar);
  });
- P.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial)o.castShadow=true});
+ grp.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial)o.castShadow=true});
+ return{legs:lg,arms:ar};
+}
+const P=new THREE.Group();let legs=[],arms=[];sc3.add(P);
+function buildPlayer(){
+ const p=buildActor(P,AV[S.av]||AV[0],S.avCol);
+ legs=p.legs;arms=p.arms;
 }
 buildPlayer();
 P.position.set(0,0,4.5);
+
+/* 5 Pemeran untuk Panggung Pemilihan Karakter 3D */
+const LINEUP=new THREE.Group();LINEUP.visible=false;sc3.add(LINEUP);
+const lineupGroups=[],lineupParts=[],lineupState=[];
+const lineupSlots=[-3.2,-1.6,0,1.6,3.2];
+AV.forEach((a,i)=>{
+ const g=new THREE.Group();g.position.set(lineupSlots[i],0,2.2);LINEUP.add(g);
+ g.userData.avId=i;
+ const parts=buildActor(g,a,i===S.av?S.avCol:null);
+ lineupGroups.push(g);lineupParts.push(parts);
+ lineupState.push({x:lineupSlots[i],y:0,vy:0,spin:0,scale:1});
+});
+function refreshLineupColors(){
+ AV.forEach((a,i)=>{
+  lineupParts[i]=buildActor(lineupGroups[i],a,i===S.av?S.avCol:null);
+ });
+}
 
 /* kontrol, lompat multi-tap, pijakan 3D, orbit 360 & zoom */
 let yaw=0,pitch=.35,camDist=2.45,playZoom=1,K={},J={x:0,y:0},wt=0,tick=0,py=0,vy=0,onG=true,jumps=0;
@@ -858,6 +1063,7 @@ addEventListener('keydown',e=>{
  if((e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||e.code.startsWith('Arrow')||e.code==='Space')&&innerWidth>900&&innerHeight>520&&!matchMedia('(pointer: coarse)').matches&&touchMode)applyInputMode(false);
  if(e.code==='Space'&&st==='play'&&!document.querySelector('.mo')){e.preventDefault();if(!e.repeat)jump()}
  if(e.code==='KeyC'&&!e.repeat)sitToggle();
+ if(e.code==='KeyR'&&!e.repeat)toggleSprint();
  if(e.code==='KeyF'&&!e.repeat&&(cur===2||sitIdx===2)&&(st==='consult'||sitIdx===2))toggleMouseFlip();
  if(e.code==='KeyE'&&!e.repeat)act();
  if((e.key==='='||e.key==='+')&&(st==='play'||st==='consult'||st==='result'))zoomBy(-.3);
@@ -889,6 +1095,17 @@ function pDist(){const a=[...pts.values()];return a.length===2?Math.hypot(a[0].x
 addEventListener('pointerdown',e=>{
  unlockAudio();
  if(isUiTarget(e.target)||document.querySelector('.mo'))return;
+ if(st==='chars'){
+  ptr.x=(e.clientX/innerWidth)*2-1;ptr.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(ptr,cam);
+  const hits=ray.intersectObjects(lineupGroups,true);
+  if(hits.length){
+   let obj=hits[0].object;
+   while(obj&&obj.userData.avId===undefined)obj=obj.parent;
+   if(obj&&obj.userData.avId!==undefined)pickAv(obj.userData.avId);
+  }
+  return;
+ }
  if(st!=='play'&&st!=='consult'&&st!=='result')return;
  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pts.size===1){
@@ -969,9 +1186,41 @@ function orbitStation(idx,yBias=0){
 }
 let last=performance.now();
 function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05);last=t;
- if(st==='play'){
+ LINEUP.visible=(st==='chars');
+ P.visible=(st!=='chars');
+ if(st==='chars'){
+  ring.visible=false;
+  AV.forEach((a,i)=>{
+   const stO=lineupState[i],g=lineupGroups[i],pts=lineupParts[i];
+   const targetX=charPicked?(i===S.av?0:lineupSlots[i]):lineupSlots[i];
+   const targetScale=charPicked?(i===S.av?1.15:0):1;
+   stO.x+=(targetX-stO.x)*Math.min(1,dt*8);
+   stO.scale+=(targetScale-stO.scale)*Math.min(1,dt*10);
+   if(stO.y>0||stO.vy>0){
+    stO.vy-=20*dt;stO.y+=stO.vy*dt;
+    if(stO.y<=0){stO.y=0;stO.vy=0}
+   }
+   if(stO.spin>0){stO.spin=Math.max(0,stO.spin-dt*12)}
+   g.visible=stO.scale>.03;
+   g.position.set(stO.x,stO.y,2.2);
+   g.scale.setScalar(Math.max(.001,stO.scale));
+   g.rotation.y=(charPicked&&i===S.av?stO.spin:Math.sin(t/900+i)*.15);
+   if(pts){
+    const air=stO.y>.05;
+    pts.legs[0].rotation.x=air?-.45:0;pts.legs[1].rotation.x=air?.35:0;
+    pts.arms[0].rotation.x=air?-1.1:Math.sin(t/400+i)*.08;pts.arms[1].rotation.x=air?-1.1:-Math.sin(t/400+i)*.08;
+   }
+  });
+  const cz=charPicked?(cam.aspect<1?6.2:5.0):(cam.aspect<1?10.6:7.8);
+  const cy=cam.aspect<1?1.75:1.95;
+  cam.position.lerp(new THREE.Vector3(0,cy,cz),.12);
+  cam.lookAt(0,1.05,2.2);
+ }else if(st==='play'){
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+J.x,iz=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-J.y;
-  const l=Math.hypot(ix,iz);
+  const l=Math.hypot(ix,iz),running=sprintOn||!!K.ShiftLeft||!!K.ShiftRight;
+  const baseFov=cam.aspect<1?Math.min(82,60+(1-cam.aspect)*32):60;
+  const wantFov=baseFov+(running&&l>.1&&sitIdx<0?5:0);
+  if(Math.abs(cam.fov-wantFov)>.1){cam.fov+=(wantFov-cam.fov)*.15;cam.updateProjectionMatrix()}
   if(sitIdx>=0){
    poseSit(sitIdx);
    const pr=$('#pr');
@@ -983,11 +1232,12 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
   }else{
    if(l>.1){
     if(l>1){ix/=l;iz/=l}
-    const mx=(Math.cos(yaw)*ix-Math.sin(yaw)*iz)*3.8*dt,mz=(-Math.sin(yaw)*ix-Math.cos(yaw)*iz)*3.8*dt;
+    const spd=running?6.8:3.8;
+    const mx=(Math.cos(yaw)*ix-Math.sin(yaw)*iz)*spd*dt,mz=(-Math.sin(yaw)*ix-Math.cos(yaw)*iz)*spd*dt;
     if(!blocked(P.position.x+mx,P.position.z,py))P.position.x+=mx;
     if(!blocked(P.position.x,P.position.z+mz,py))P.position.z+=mz;
     let a=Math.atan2(mx,mz),d=a-P.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));P.rotation.y+=d*Math.min(1,dt*12);
-    if(onG){wt+=dt*9;legs.forEach((g,i)=>g.rotation.x=Math.sin(wt+i*Math.PI)*.7);arms.forEach((g,i)=>{g.rotation.x=-Math.sin(wt+i*Math.PI)*.55;g.rotation.z*=.8});if(t-tick>320){tick=t;sfxStep()}}
+    if(onG){wt+=dt*(running?15.5:9);const amp=running?1.05:.7;legs.forEach((g,i)=>g.rotation.x=Math.sin(wt+i*Math.PI)*amp);arms.forEach((g,i)=>{g.rotation.x=-Math.sin(wt+i*Math.PI)*(running?.95:.55);g.rotation.z*=.8});if(t-tick>(running?190:320)){tick=t;sfxStep()}}
    }else if(onG){legs.forEach(g=>g.rotation.x*=.8);arms.forEach(g=>{g.rotation.x*=.8;g.rotation.z*=.8})}
    const floorY=supportY(P.position.x,P.position.z,py);
    if(!onG||py>floorY+.01){
@@ -1007,6 +1257,8 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05
   poseSit(cur);
   orbitStation(cur,st==='consult'&&innerHeight>480?-.18:0);
  }else{
+  const baseFov=cam.aspect<1?Math.min(82,60+(1-cam.aspect)*32):60;
+  if(Math.abs(cam.fov-baseFov)>.1){cam.fov+=(baseFov-cam.fov)*.2;cam.updateProjectionMatrix()}
   sitIdx=-1;P.position.set(0,0,4.5);legs.forEach(g=>g.rotation.x=0);arms.forEach(g=>{g.rotation.x=0;g.rotation.z=0});
   const a=t/6500,r=cam.aspect<1?11:9.5;
   cam.position.set(Math.sin(a)*r,3.6,Math.cos(a)*r+1);cam.lookAt(0,1.6,-4);P.rotation.y=.4;
